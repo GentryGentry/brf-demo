@@ -96,11 +96,20 @@ section + section { border-top: 1px solid var(--rule); }
   content: ""; position: absolute; left: 0; right: 0; bottom: -2px;
   height: 1px; background: var(--gold);
 }
-.nav.scrolled,
-body.subpage .nav {
+/* Oskärpan ligger på ::before: backdrop-filter på .nav gör den till
+   containing block för den fasta mobilmenyn, som då krymper till navhöjden. */
+.nav::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  transition: background-color .35s ease;
+}
+.nav.scrolled::before,
+body.subpage .nav::before {
   background: rgba(248, 248, 246, .92);
   backdrop-filter: saturate(160%) blur(14px);
   -webkit-backdrop-filter: saturate(160%) blur(14px);
+}
+.nav.scrolled,
+body.subpage .nav {
   color: var(--ink);
   border-bottom-color: var(--rule);
 }
@@ -351,6 +360,7 @@ footer { background: var(--navy); color: rgba(255,255,255,.7); padding: 64px 0 3
   }
   body.menu-open .nav-links { transform: translateX(0); }
   body.menu-open { overflow: hidden; }
+  body.menu-open .nav { color: var(--ink); }
   .nav-links a.active::after { display: none; }
   .hero { min-height: 560px; }
   .hero h1 { max-width: 18ch; }
