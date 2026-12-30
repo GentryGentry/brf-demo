@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nyheter – Brf Demobacken</title>
 <meta name="description" content="Nyheter från styrelsen i Brf Demobacken.">
-<meta name="theme-color" content="#0f2b33">
+<meta name="theme-color" content="#0d1015">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/typsnitt/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/typsnitt/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
 <a class="hoppa" href="#innehall">Hoppa till innehållet</a>
-<div class="demo">Exempelwebbplats. Föreningen är påhittad. <a href="https://danielssongentry.se">Byggd av Danielsson &amp; Gentry</a></div>
-<nav class="nav" aria-label="Huvudmeny">
-  <div class="nav-inner">
-    <a href="/" class="brand"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M2 12L15 2l13 10v16H2z" fill="#9c3b2e"/><path d="M7 14h6v6H7zM17 14h6v6h-6z" fill="#ffc62e"/><path d="M12 28v-5h6v5z" fill="#fff"/></svg>Brf Demobacken</a>
+<header class="topp">
+  <p class="demo">Exempelwebbplats med en påhittad förening. <a href="https://danielssongentry.se">Byggd av Danielsson &amp; Gentry</a></p>
+  <nav class="nav-inner" aria-label="Huvudmeny">
+    <a href="/" class="brand">Brf Demobacken</a>
     <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Meny</button>
     <ul class="nav-links" id="navLinks">
       <li><a href="/om">Om föreningen</a></li>
@@ -24,29 +24,28 @@
       <li><a href="/kopare">Köpare &amp; mäklare</a></li>
       <li><a href="/styrelsen">Styrelsen</a></li>
       <li><a href="/kontakt">Kontakt</a></li>
+      <li><a class="btn" href="/boende/felanmalan">Anmäl ett fel</a></li>
     </ul>
-  </div>
-</nav>
-
-<header class="under">
-  <div class="ytter">
-    <div class="txt">
-      <nav class="smulor" aria-label="Du är här"><a href="/">Hem</a><span aria-hidden="true">/</span><span>Nyheter</span></nav>
-      <h1>Aktuellt från styrelsen</h1>
-      <p class="lede">Kommande möten, planerat underhåll och annat som rör vardagen i huset.</p>
-    </div>
-    <figure><img src="/bilder/nyheter.svg" alt="Två grannar framför anslagstavlan i porten." width="1300" height="500"></figure>
-  </div>
+  </nav>
 </header>
+
+<div class="under">
+  <picture><source srcset="/bilder/rum-nyheter.avif" type="image/avif"><img src="/bilder/rum-nyheter.jpg" alt="Porten på Demovägen 12." width="1600" height="900" fetchpriority=high></picture>
+  <div class="ytter">
+    <nav class="smulor" aria-label="Du är här"><a href="/">Hem</a><span aria-hidden="true">/</span><span>Nyheter</span></nav>
+    <h1>Aktuellt från styrelsen</h1>
+    <p class="lede">Kommande möten, planerat underhåll och annat som rör vardagen i huset.</p>
+  </div>
+</div>
 
 <main id="innehall" class="ytter innehall">
 <ol class="nyhetslista">
-  <li id="stamma"><time datetime="2026-04-14">14 april 2026</time><div><h2>Kallelse till ordinarie föreningsstämma</h2><p>Årets stämma hålls torsdagen den 21 maj kl. 18.30 i föreningslokalen. Handlingar och dagordning finns att hämta i porten från och med den 8 maj.</p></div></li>
-  <li id="stamspolning"><time datetime="2026-04-02">2 april 2026</time><div><h2>Stamspolning av avlopp v. 18–19</h2><p>Föreningen genomför planerad stamspolning under två veckor i månadsskiftet. Mer information om tider och tillträde till lägenheten skickas separat.</p></div></li>
-  <li id="balkonger"><time datetime="2026-03-18">18 mars 2026</time><div><h2>Påminnelse: trivsel på balkongerna</h2><p>Med våren kommer grillsäsongen. Vi påminner om att kolgrill inte är tillåten på balkongen, samt om att vara hänsynsfull mot grannar efter kl. 22.</p></div></li>
-  <li id="tvattmaskin"><time datetime="2026-02-28">28 februari 2026</time><div><h2>Ny tvättmaskin installerad</h2><p>Tvättstugan har fått en ny stor tvättmaskin. Bokningssystemet är uppdaterat och instruktioner finns anslagna i rummet.</p></div></li>
-  <li id="sopor"><time datetime="2026-02-11">11 februari 2026</time><div><h2>Nytt avtal för sophantering</h2><p>Från och med 1 mars hämtas matavfall en extra gång per vecka. Bruna påsar finns att hämta vid soprummet.</p></div></li>
-  <li id="elavtal"><time datetime="2026-01-20">20 januari 2026</time><div><h2>Information om elavtal</h2><p>Föreningen har tecknat nytt elavtal för fastighetsel. Avtalet löper i två år och ger en stabil nivå framöver.</p></div></li>
+  <li id="jul"><time datetime="2026-12-14">14 december 2026</time><div><h2>Så når du oss under jul och nyår</h2><p>Förvaltaren har stängt på röda dagar och öppnar igen den 7 januari. Jouren svarar dygnet runt om något akut händer i huset.</p></div></li>
+  <li id="stamspolning"><time datetime="2026-12-02">2 december 2026</time><div><h2>Stamspolning av avlopp v. 3–4</h2><p>Alla avlopp i huset spolas under två veckor i januari. Mer information om tider och tillträde till lägenheten kommer i brevlådan.</p></div></li>
+  <li id="ljus"><time datetime="2026-11-18">18 november 2026</time><div><h2>Var rädd om huset när du tänder ljus</h2><p>Lämna aldrig levande ljus utan uppsikt och testa din brandvarnare. Säg till förvaltaren om den behöver bytas.</p></div></li>
+  <li id="tvattmaskin"><time datetime="2026-10-28">28 oktober 2026</time><div><h2>Ny tvättmaskin installerad</h2><p>Tvättstugan har fått en ny stor tvättmaskin. Instruktioner finns anslagna i rummet.</p></div></li>
+  <li id="sopor"><time datetime="2026-10-11">11 oktober 2026</time><div><h2>Nytt avtal för sophantering</h2><p>Från och med den 1 november hämtas matavfall en extra gång per vecka. Bruna påsar finns att hämta vid soprummet.</p></div></li>
+  <li id="elavtal"><time datetime="2026-09-20">20 september 2026</time><div><h2>Information om elavtal</h2><p>Föreningen har tecknat nytt elavtal för fastighetsel. Avtalet löper i två år.</p></div></li>
 </ol>
 </main>
 

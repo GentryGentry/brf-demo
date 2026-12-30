@@ -1,0 +1,6 @@
+/film/*
+  Cache-Control: public, max-age=86400
+/bilder/*
+  Cache-Control: public, max-age=86400
+/typsnitt/*
+  Cache-Control: public, max-age=2592000

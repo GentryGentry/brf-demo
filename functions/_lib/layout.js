@@ -13,17 +13,17 @@ export function renderPage({ title, description = '', crumb, h1, lede, body, noi
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)} – Brf Demobacken</title>
 <meta name="description" content="${esc(description)}">
-<meta name="theme-color" content="#0f2b33">
+<meta name="theme-color" content="#0d1015">
 ${noindex ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/typsnitt/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/typsnitt/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
 <a class="hoppa" href="#innehall">Hoppa till innehållet</a>
-<div class="demo">Exempelwebbplats. Föreningen är påhittad. <a href="https://danielssongentry.se">Byggd av Danielsson &amp; Gentry</a></div>
-<nav class="nav" aria-label="Huvudmeny">
-  <div class="nav-inner">
-    <a href="/" class="brand"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M2 12L15 2l13 10v16H2z" fill="#9c3b2e"/><path d="M7 14h6v6H7zM17 14h6v6h-6z" fill="#ffc62e"/><path d="M12 28v-5h6v5z" fill="#fff"/></svg>Brf Demobacken</a>
+<header class="topp">
+  <p class="demo">Exempelwebbplats med en påhittad förening. <a href="https://danielssongentry.se">Byggd av Danielsson &amp; Gentry</a></p>
+  <nav class="nav-inner" aria-label="Huvudmeny">
+    <a href="/" class="brand">Brf Demobacken</a>
     <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Meny</button>
     <ul class="nav-links" id="navLinks">
       <li><a href="/om">Om föreningen</a></li>
@@ -32,20 +32,19 @@ ${noindex ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<link rel=
       <li><a href="/kopare">Köpare &amp; mäklare</a></li>
       <li><a href="/styrelsen">Styrelsen</a></li>
       <li><a href="/kontakt">Kontakt</a></li>
+      <li><a class="btn" href="/boende/felanmalan">Anmäl ett fel</a></li>
     </ul>
-  </div>
-</nav>
-
-<header class="under">
-  <div class="ytter">
-    <div class="txt">
-      <nav class="smulor" aria-label="Du är här">${crumb}</nav>
-      <h1>${h1}</h1>
-      <p class="lede">${lede}</p>
-    </div>
-    <figure><img src="/bilder/dokument.svg" alt="Arkivskåp i källaren med ett kassaskåp i mitten." width="1300" height="500"></figure>
-  </div>
+  </nav>
 </header>
+
+<div class="under">
+  <picture><source srcset="/bilder/rum-dokument.avif" type="image/avif"><img src="/bilder/rum-dokument.jpg" alt="Föreningens arkiv med pärmar i hyllor." width="1600" height="900" fetchpriority=high></picture>
+  <div class="ytter">
+    <nav class="smulor" aria-label="Du är här">${crumb}</nav>
+    <h1>${h1}</h1>
+    <p class="lede">${lede}</p>
+  </div>
+</div>
 
 <main id="innehall" class="ytter innehall">
 ${body}

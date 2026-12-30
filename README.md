@@ -5,10 +5,15 @@ Sajten ligger i `public/`, serverlogiken i `functions/` (Cloudflare Pages Functi
 
 ## Så hänger designen ihop
 
-- `verktyg/hus.mjs` ritar huset. Ändra ritningen där och kör `node verktyg/hus.mjs`. Skriptet
-  skriver in bilden i `public/index.html` (mellan HUS-markörerna) och skapar `public/bilder/*.svg`.
-  Redigera aldrig bilden direkt i HTML-filen, den skrivs över.
-- `public/hus.js` styr startsidan: kameran, dygnsljuset, hissen och snön.
+- Huset är en egen 3D-modell i Blender, byggd med skript i `verktyg/3d/`: `scen.py` (huset, rummen,
+  ljuset), `film.py` (kameraåkningen), `allt.py` (renderar allt, cirka tre timmar på fyra kärnor) och `koda.py`
+  (gör om till webbformat). Inga köpta bilder eller modeller.
+- `public/film/` är kameraåkningen bild för bild, `l` för liggande och `p` för stående skärm.
+  `public/bilder/` är stillbilderna: huset vid fyra tider på dygnet, det öppnade huset och rummen.
+- `public/film.js` styr startsidan: scrollen spelar filmen, reglaget byter dagsljus och rummen går att öppna.
+  Rummens klickytor ligger i `PLATS` och kommer från `punkter.json` som `allt.py` skriver.
+- Filmen är packad i fyra filer per format. Då blir det fyra anrop per besök i stället för ett nittiotal.
+  Lägg inte in ett `_routes.json` med undantag för bilderna: då går det att ta sig runt låset på dokumenten (provat).
 - `public/script.js` är gemensam: meny, tvättbokning och kontaktformulär (båda är demo, inget sparas eller skickas).
 - `public/styles.css` är allt utseende. Typsnitten (öppen licens, SIL OFL) ligger i `public/typsnitt/`,
   så sajten hämtar ingenting från Google eller andra tjänster.

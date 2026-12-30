@@ -17,6 +17,12 @@ if (toggle) {
     if (e.key === 'Escape' && document.body.classList.contains('menu-open')) { setMenu(false); toggle.focus(); }
   });
 }
+// Menyn får mörk botten när man har passerat bilden högst upp
+const topp = $('.topp'), forst = $('.film, .under');
+if (topp && forst) {
+  const satt = () => topp.classList.toggle('fast', forst.getBoundingClientRect().bottom < topp.offsetHeight + 60);
+  addEventListener('scroll', satt, { passive: true }); addEventListener('resize', satt, { passive: true }); satt();
+}
 const here = location.pathname.replace(/(index)?(\.html)?\/?$/, '') || '/';
 $$('.nav-links a').forEach((a) => {
   const h = a.getAttribute('href');
