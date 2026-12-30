@@ -1,119 +1,89 @@
 <!DOCTYPE html>
 <html lang="sv">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Nyheter — Brf Demobacken</title>
-<meta name="description" content="Aktuell information från styrelsen i Brf Demobacken." />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nyheter – Brf Demobacken</title>
+<meta name="description" content="Nyheter från styrelsen i Brf Demobacken.">
+<meta name="theme-color" content="#0f2b33">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/typsnitt/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
 </head>
-<body class="subpage">
-
-<nav class="nav" id="nav" aria-label="Huvudmeny">
+<body>
+<a class="hoppa" href="#innehall">Hoppa till innehållet</a>
+<div class="demo">Exempelwebbplats. Föreningen är påhittad. <a href="https://danielssongentry.se">Byggd av Danielsson &amp; Gentry</a></div>
+<nav class="nav" aria-label="Huvudmeny">
   <div class="nav-inner">
-    <a href="index.html" class="brand" aria-label="Brf Demobacken — hem">
-      <span class="brand-mark"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span>
-      <span>Brf Demobacken</span>
-    </a>
+    <a href="/" class="brand"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M2 12L15 2l13 10v16H2z" fill="#9c3b2e"/><path d="M7 14h6v6H7zM17 14h6v6h-6z" fill="#ffc62e"/><path d="M12 28v-5h6v5z" fill="#fff"/></svg>Brf Demobacken</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Meny</button>
     <ul class="nav-links" id="navLinks">
-      <li><a href="om.html" data-nav>Om föreningen</a></li>
-      <li><a href="nyheter.html" data-nav>Nyheter</a></li>
-      <li><a href="boende.html" data-nav>Boende</a></li>
-      <li><a href="kopare.html" data-nav>Köpare &amp; mäklare</a></li>
-      <li><a href="styrelsen.html" data-nav>Styrelsen</a></li>
-      <li><a href="kontakt.html" data-nav>Kontakt</a></li>
+      <li><a href="/om">Om föreningen</a></li>
+      <li><a href="/nyheter">Nyheter</a></li>
+      <li><a href="/boende">För boende</a></li>
+      <li><a href="/kopare">Köpare &amp; mäklare</a></li>
+      <li><a href="/styrelsen">Styrelsen</a></li>
+      <li><a href="/kontakt">Kontakt</a></li>
     </ul>
-    <button class="nav-toggle" id="navToggle" aria-label="Öppna meny" aria-expanded="false"><span></span></button>
   </div>
 </nav>
 
-<header class="page-header">
-  <div class="container">
-    <span class="crumb"><a href="index.html">Hem</a><span class="sep">/</span><span>Nyheter</span></span>
-    <h1>Aktuellt från <em>styrelsen</em>.</h1>
-    <p class="lede">Information om kommande möten, planerat underhåll och annat som rör vardagen i föreningen.</p>
+<header class="under">
+  <div class="ytter">
+    <div class="txt">
+      <nav class="smulor" aria-label="Du är här"><a href="/">Hem</a><span aria-hidden="true">/</span><span>Nyheter</span></nav>
+      <h1>Aktuellt från styrelsen</h1>
+      <p class="lede">Kommande möten, planerat underhåll och annat som rör vardagen i huset.</p>
+    </div>
+    <figure><img src="/bilder/nyheter.svg" alt="Två grannar framför anslagstavlan i porten." width="1300" height="500"></figure>
   </div>
 </header>
 
-<section class="news first">
-  <div class="container">
-    <div class="news-grid">
-      <article class="news-card reveal">
-        <span class="news-date">14 april 2026</span>
-        <h3>Kallelse till ordinarie föreningsstämma</h3>
-        <p>Årets stämma hålls torsdagen den 22 maj kl. 18.30 i föreningslokalen. Handlingar och dagordning finns att hämta i porten från och med den 8 maj.</p>
-        <a href="#" class="news-link">Läs mer</a>
-      </article>
-      <article class="news-card reveal delay-1">
-        <span class="news-date">2 april 2026</span>
-        <h3>Stamspolning av avlopp v. 18–19</h3>
-        <p>Föreningen genomför planerad stamspolning under två veckor i månadsskiftet. Mer information om tider och tillträde till lägenheten skickas separat.</p>
-        <a href="#" class="news-link">Läs mer</a>
-      </article>
-      <article class="news-card reveal delay-2">
-        <span class="news-date">18 mars 2026</span>
-        <h3>Påminnelse: trivsel på balkongerna</h3>
-        <p>Med våren kommer grillsäsongen. Vi påminner om att kolgrill inte är tillåten på balkongen, samt om att vara hänsynsfull mot grannar efter kl. 22.</p>
-        <a href="#" class="news-link">Läs mer</a>
-      </article>
-      <article class="news-card reveal">
-        <span class="news-date">28 februari 2026</span>
-        <h3>Ny tvättmaskin installerad</h3>
-        <p>Den övre tvättstugan har fått en ny stor tvättmaskin. Bokningssystemet är uppdaterat — instruktioner finns anslagna i rummet.</p>
-        <a href="#" class="news-link">Läs mer</a>
-      </article>
-      <article class="news-card reveal delay-1">
-        <span class="news-date">11 februari 2026</span>
-        <h3>Nytt avtal för sophantering</h3>
-        <p>Från och med 1 mars hämtas matavfall en extra gång per vecka. Bruna påsar finns att hämta vid soprummet.</p>
-        <a href="#" class="news-link">Läs mer</a>
-      </article>
-      <article class="news-card reveal delay-2">
-        <span class="news-date">20 januari 2026</span>
-        <h3>Information om elavtal</h3>
-        <p>Föreningen har tecknat nytt elavtal för fastighetsel. Avtalet löper i två år och ger en stabil nivå framöver.</p>
-        <a href="#" class="news-link">Läs mer</a>
-      </article>
-    </div>
-  </div>
-</section>
+<main id="innehall" class="ytter innehall">
+<ol class="nyhetslista">
+  <li id="stamma"><time datetime="2026-04-14">14 april 2026</time><div><h2>Kallelse till ordinarie föreningsstämma</h2><p>Årets stämma hålls torsdagen den 21 maj kl. 18.30 i föreningslokalen. Handlingar och dagordning finns att hämta i porten från och med den 8 maj.</p></div></li>
+  <li id="stamspolning"><time datetime="2026-04-02">2 april 2026</time><div><h2>Stamspolning av avlopp v. 18–19</h2><p>Föreningen genomför planerad stamspolning under två veckor i månadsskiftet. Mer information om tider och tillträde till lägenheten skickas separat.</p></div></li>
+  <li id="balkonger"><time datetime="2026-03-18">18 mars 2026</time><div><h2>Påminnelse: trivsel på balkongerna</h2><p>Med våren kommer grillsäsongen. Vi påminner om att kolgrill inte är tillåten på balkongen, samt om att vara hänsynsfull mot grannar efter kl. 22.</p></div></li>
+  <li id="tvattmaskin"><time datetime="2026-02-28">28 februari 2026</time><div><h2>Ny tvättmaskin installerad</h2><p>Tvättstugan har fått en ny stor tvättmaskin. Bokningssystemet är uppdaterat och instruktioner finns anslagna i rummet.</p></div></li>
+  <li id="sopor"><time datetime="2026-02-11">11 februari 2026</time><div><h2>Nytt avtal för sophantering</h2><p>Från och med 1 mars hämtas matavfall en extra gång per vecka. Bruna påsar finns att hämta vid soprummet.</p></div></li>
+  <li id="elavtal"><time datetime="2026-01-20">20 januari 2026</time><div><h2>Information om elavtal</h2><p>Föreningen har tecknat nytt elavtal för fastighetsel. Avtalet löper i två år och ger en stabil nivå framöver.</p></div></li>
+</ol>
+</main>
 
 <footer>
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><span>Bostadsrättsföreningen Demobacken</span></div>
-        <p>Demovägen 12, 123 45 Demostad<br/>Org.nr 769600–0000</p>
+  <div class="ytter">
+    <div class="fot">
+      <div>
+        <p class="namn">Brf Demobacken</p>
+        <p>Demovägen 12, 123 45 Demostad<br>Organisationsnummer 769600-0000</p>
       </div>
-      <div class="footer-col">
-        <h4>För boende</h4>
+      <div>
+        <h2>För boende</h2>
         <ul>
           <li><a href="/boende/felanmalan">Felanmälan</a></li>
-          <li><a href="/boende/tvattstuga">Boka tvättstuga</a></li>
+          <li><a href="/boende/tvattstuga">Boka tvättstugan</a></li>
           <li><a href="/boende/ordningsregler">Ordningsregler</a></li>
+          <li><a href="/boende/renovering">Renovering</a></li>
           <li><a href="/boende/dokument/">Dokument</a></li>
         </ul>
       </div>
-      <div class="footer-col">
-        <h4>Förening</h4>
+      <div>
+        <h2>Föreningen</h2>
         <ul>
-          <li><a href="om.html">Om oss</a></li>
-          <li><a href="styrelsen.html">Styrelsen</a></li>
-          <li><a href="kopare.html">Köpare &amp; mäklare</a></li>
-          <li><a href="kontakt.html">Kontakt</a></li>
+          <li><a href="/om">Om föreningen</a></li>
+          <li><a href="/nyheter">Nyheter</a></li>
+          <li><a href="/styrelsen">Styrelsen</a></li>
+          <li><a href="/kopare">Köpare &amp; mäklare</a></li>
+          <li><a href="/kontakt">Kontakt</a></li>
         </ul>
       </div>
     </div>
-    <div class="footer-bottom">
-      <span>© <span id="year"></span> Brf Demobacken. Alla rättigheter förbehållna.</span>
-      <span class="built">Hemsida av <a href="https://danielssongentry.se" target="_blank" rel="noopener">Danielsson &amp; Gentry</a></span>
+    <div class="fot-botten">
+      <span>© <span id="year">2026</span> Brf Demobacken</span>
+      <span>Hemsida av <a href="https://danielssongentry.se">Danielsson &amp; Gentry</a></span>
     </div>
   </div>
 </footer>
-
-<script src="script.js"></script>
+<script src="/script.js" defer></script>
 </body>
 </html>

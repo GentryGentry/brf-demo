@@ -1,97 +1,88 @@
 <!DOCTYPE html>
 <html lang="sv">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-<title>Renovering — Brf Demobacken</title>
-<meta name="description" content="Regler och ansökan när du ska renovera din bostadsrätt i Brf Demobacken." />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/styles.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Renovering – Brf Demobacken</title>
+<meta name="description" content="Vad som kräver styrelsens godkännande vid renovering i Brf Demobacken.">
+<meta name="theme-color" content="#0f2b33">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/typsnitt/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
 </head>
-<body class="subpage">
-
-<nav class="nav" id="nav" aria-label="Huvudmeny">
+<body>
+<a class="hoppa" href="#innehall">Hoppa till innehållet</a>
+<div class="demo">Exempelwebbplats. Föreningen är påhittad. <a href="https://danielssongentry.se">Byggd av Danielsson &amp; Gentry</a></div>
+<nav class="nav" aria-label="Huvudmeny">
   <div class="nav-inner">
-    <a href="/" class="brand" aria-label="Brf Demobacken — hem">
-      <span class="brand-mark"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span>
-      <span>Brf Demobacken</span>
-    </a>
+    <a href="/" class="brand"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M2 12L15 2l13 10v16H2z" fill="#9c3b2e"/><path d="M7 14h6v6H7zM17 14h6v6h-6z" fill="#ffc62e"/><path d="M12 28v-5h6v5z" fill="#fff"/></svg>Brf Demobacken</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Meny</button>
     <ul class="nav-links" id="navLinks">
-      <li><a href="/om" data-nav>Om föreningen</a></li>
-      <li><a href="/nyheter" data-nav>Nyheter</a></li>
-      <li><a href="/boende" data-nav class="active">Boende</a></li>
-      <li><a href="/kopare" data-nav>Köpare &amp; mäklare</a></li>
-      <li><a href="/styrelsen" data-nav>Styrelsen</a></li>
-      <li><a href="/kontakt" data-nav>Kontakt</a></li>
+      <li><a href="/om">Om föreningen</a></li>
+      <li><a href="/nyheter">Nyheter</a></li>
+      <li><a href="/boende">För boende</a></li>
+      <li><a href="/kopare">Köpare &amp; mäklare</a></li>
+      <li><a href="/styrelsen">Styrelsen</a></li>
+      <li><a href="/kontakt">Kontakt</a></li>
     </ul>
-    <button class="nav-toggle" id="navToggle" aria-label="Öppna meny" aria-expanded="false"><span></span></button>
   </div>
 </nav>
 
-<header class="page-header">
-  <div class="container">
-    <span class="crumb"><a href="/">Hem</a><span class="sep">/</span><a href="/boende">För boende</a><span class="sep">/</span><span>Renovering</span></span>
-    <h1>Ska du <em>renovera</em>?</h1>
-    <p class="lede">Här ser du vad som kräver styrelsens godkännande, vad du behöver skicka in och hur det går till. Texten är ett exempel för demon. Sidan är öppen för alla.</p>
+<header class="under">
+  <div class="ytter">
+    <div class="txt">
+      <nav class="smulor" aria-label="Du är här"><a href="/">Hem</a><span aria-hidden="true">/</span><a href="/boende">För boende</a><span aria-hidden="true">/</span><span>Renovering</span></nav>
+      <h1>Ska du renovera?</h1>
+      <p class="lede">Vissa arbeten kräver ett ja från styrelsen innan du börjar. Texten är ett exempel för demon.</p>
+    </div>
+    <figure><img src="/bilder/renovering.svg" alt="En granne målar om ett rum från rosa till grönt." width="1300" height="500"></figure>
   </div>
 </header>
 
-<section class="first">
-  <div class="container narrow">
-    <div class="info-list reveal">
-      <div><h3>Kräver styrelsens godkännande</h3><p>Ansök <strong>innan</strong> du börjar. Det gäller bland annat:</p>
-        <ul><li>ingrepp i bärande väggar eller andra delar av husets konstruktion</li><li>ändring av ledningar för vatten, avlopp, värme eller ventilation</li><li>flytt eller ombyggnad av våtrum, och nytt kök där ledningar ändras</li><li>ändring av elinstallationer som berör gemensamma ledningar</li><li>byte av fönster, balkonginglasning eller annat som ändrar husets utseende</li><li>installation av kakelugn eller öppen spis</li></ul></div>
-      <div><h3>Ingen ansökan behövs</h3><p>Ytskikt och utbyten som inte påverkar ledningar eller konstruktion kan du göra på egen hand, till exempel målning, tapetsering, byte av golvbeläggning utanför våtrum, nya köksluckor och byte av vitvaror.</p></div>
-      <div><h3>Det här skickar du in</h3>
-        <ul><li>ifylld ansökningsblankett (hämtas hos Exempel Förvaltning)</li><li>beskrivning av arbetet och, vid behov, ritning</li><li>uppgifter om entreprenör, med F-skatt och behörighet</li><li>vid våtrum: uppgift om vilken branschregel som följs</li><li>vid el: namn på auktoriserad elinstallatör</li><li>tidplan för arbetet</li><li>besked från din hemförsäkring om att arbetet är försäkrat</li></ul></div>
-      <div><h3>Så går det till</h3>
-        <table>
-          <tr><th>1. Ansök</th><td>Skicka in handlingarna till styrelsen.</td></tr>
-          <tr><th>2. Beslut</th><td>Styrelsen svarar normalt inom fyra veckor (exempeltid).</td></tr>
-          <tr><th>3. Utför</th><td>Börja först efter skriftligt godkännande. Följ tysta timmar.</td></tr>
-          <tr><th>4. Intyg</th><td>Lämna in intyg och dokumentation när arbetet är klart.</td></tr>
-        </table></div>
-      <div><h3>Frågor?</h3><p>Kontakta Exempel Förvaltning på renovering@exempel.example eller se <a href="/boende/ordningsregler">ordningsreglerna</a> för tider då bullrande arbete får utföras.</p></div>
-    </div>
-  </div>
-</section>
+<main id="innehall" class="ytter innehall">
+<div class="regler">
+  <div><h2>Kräver styrelsens godkännande</h2><div class="svar"><p>Ansök <strong>innan</strong> du börjar. Det gäller bland annat:</p><ul><li>ingrepp i bärande väggar eller andra delar av husets konstruktion</li><li>ändring av ledningar för vatten, avlopp, värme eller ventilation</li><li>flytt eller ombyggnad av våtrum, och nytt kök där ledningar ändras</li><li>ändring av elinstallationer som berör gemensamma ledningar</li><li>byte av fönster, balkonginglasning eller annat som ändrar husets utseende</li><li>installation av kakelugn eller öppen spis</li></ul></div></div>
+  <div><h2>Det här kan du göra direkt</h2><div class="svar"><p>Ytskikt och utbyten som inte påverkar ledningar eller konstruktion, till exempel målning, tapetsering, byte av golvbeläggning utanför våtrum, nya köksluckor och byte av vitvaror.</p></div></div>
+  <div><h2>Det här skickar du in</h2><div class="svar"><ul><li>ifylld ansökningsblankett (hämtas hos Exempel Förvaltning)</li><li>beskrivning av arbetet och, vid behov, ritning</li><li>uppgifter om entreprenör, med F-skatt och behörighet</li><li>vid våtrum: uppgift om vilken branschregel som följs</li><li>vid el: namn på auktoriserad elinstallatör</li><li>tidplan för arbetet</li><li>besked från din hemförsäkring om att arbetet är försäkrat</li></ul></div></div>
+  <div><h2>Så går det till</h2><div class="svar"><ol><li>Skicka in handlingarna till styrelsen.</li><li>Styrelsen svarar normalt inom fyra veckor (exempeltid).</li><li>Börja först efter skriftligt godkännande. Följ tysta timmar.</li><li>Lämna in intyg och dokumentation när arbetet är klart.</li></ol></div></div>
+  <div><h2>Frågor?</h2><div class="svar"><p>Mejla Exempel Förvaltning på <a href="mailto:renovering@exempel.example">renovering@exempel.example</a>. Tider för bullrande arbete finns i <a href="/boende/ordningsregler">ordningsreglerna</a>.</p></div></div>
+</div>
+</main>
 
 <footer>
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><span>Bostadsrättsföreningen Demobacken</span></div>
-        <p>Demovägen 12, 123 45 Demostad<br/>Org.nr 769600–0000</p>
+  <div class="ytter">
+    <div class="fot">
+      <div>
+        <p class="namn">Brf Demobacken</p>
+        <p>Demovägen 12, 123 45 Demostad<br>Organisationsnummer 769600-0000</p>
       </div>
-      <div class="footer-col">
-        <h4>För boende</h4>
+      <div>
+        <h2>För boende</h2>
         <ul>
           <li><a href="/boende/felanmalan">Felanmälan</a></li>
-          <li><a href="/boende/tvattstuga">Boka tvättstuga</a></li>
+          <li><a href="/boende/tvattstuga">Boka tvättstugan</a></li>
           <li><a href="/boende/ordningsregler">Ordningsregler</a></li>
+          <li><a href="/boende/renovering">Renovering</a></li>
           <li><a href="/boende/dokument/">Dokument</a></li>
         </ul>
       </div>
-      <div class="footer-col">
-        <h4>Förening</h4>
+      <div>
+        <h2>Föreningen</h2>
         <ul>
-          <li><a href="/om">Om oss</a></li>
+          <li><a href="/om">Om föreningen</a></li>
+          <li><a href="/nyheter">Nyheter</a></li>
           <li><a href="/styrelsen">Styrelsen</a></li>
           <li><a href="/kopare">Köpare &amp; mäklare</a></li>
           <li><a href="/kontakt">Kontakt</a></li>
         </ul>
       </div>
     </div>
-    <div class="footer-bottom">
-      <span>© <span id="year"></span> Brf Demobacken. Alla rättigheter förbehållna.</span>
-      <span class="built">Hemsida av <a href="https://danielssongentry.se" target="_blank" rel="noopener">Danielsson &amp; Gentry</a></span>
+    <div class="fot-botten">
+      <span>© <span id="year">2026</span> Brf Demobacken</span>
+      <span>Hemsida av <a href="https://danielssongentry.se">Danielsson &amp; Gentry</a></span>
     </div>
   </div>
 </footer>
-
-<script src="/script.js"></script>
+<script src="/script.js" defer></script>
 </body>
 </html>

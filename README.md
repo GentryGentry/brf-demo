@@ -3,11 +3,23 @@
 Statisk sajt (HTML/CSS/JS, inget byggsteg) med en lösenordsskyddad medlemsdel.
 Sajten ligger i `public/`, serverlogiken i `functions/` (Cloudflare Pages Functions).
 
+## Så hänger designen ihop
+
+- `verktyg/hus.mjs` ritar huset. Ändra ritningen där och kör `node verktyg/hus.mjs`. Skriptet
+  skriver in bilden i `public/index.html` (mellan HUS-markörerna) och skapar `public/bilder/*.svg`.
+  Redigera aldrig bilden direkt i HTML-filen, den skrivs över.
+- `public/hus.js` styr startsidan: kameran, dygnsljuset, hissen och snön.
+- `public/script.js` är gemensam: meny, tvättbokning och kontaktformulär (båda är demo, inget sparas eller skickas).
+- `public/styles.css` är allt utseende. Typsnitten (öppen licens, SIL OFL) ligger i `public/typsnitt/`,
+  så sajten hämtar ingenting från Google eller andra tjänster.
+- Menyn och sidfoten finns i varje HTML-fil och i `functions/_lib/layout.js`. Ändra på alla ställen.
+- Telefonnumren 08-465 004 10 och 11 ligger i PTS nummerserie för påhittade nummer.
+
 ## Vad som är öppet och vad som är låst
 
 | Sökväg | Status |
 |---|---|
-| `/`, `/boende`, `/boende/felanmalan`, `/boende/tvattstuga`, `/boende/ordningsregler` | Öppet |
+| `/`, `/boende`, `/boende/felanmalan`, `/boende/tvattstuga`, `/boende/ordningsregler`, `/boende/renovering`, `/dokument/*-exempel.pdf` | Öppet |
 | `/boende/dokument` och **allt under** (inkl. PDF:er) | Kräver inloggning |
 | `/boende/logga-in`, `/boende/logga-ut` | Inloggning / utloggning |
 

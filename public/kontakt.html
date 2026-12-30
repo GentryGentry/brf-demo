@@ -1,135 +1,96 @@
 <!DOCTYPE html>
 <html lang="sv">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Kontakt — Brf Demobacken</title>
-<meta name="description" content="Kontakta styrelsen i Brf Demobacken. Adress, e-post och kontaktformulär." />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kontakt – Brf Demobacken</title>
+<meta name="description" content="Kontakta styrelsen i Brf Demobacken.">
+<meta name="theme-color" content="#0f2b33">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/typsnitt/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
 </head>
-<body class="subpage">
-
-<nav class="nav" id="nav" aria-label="Huvudmeny">
+<body>
+<a class="hoppa" href="#innehall">Hoppa till innehållet</a>
+<div class="demo">Exempelwebbplats. Föreningen är påhittad. <a href="https://danielssongentry.se">Byggd av Danielsson &amp; Gentry</a></div>
+<nav class="nav" aria-label="Huvudmeny">
   <div class="nav-inner">
-    <a href="index.html" class="brand" aria-label="Brf Demobacken — hem">
-      <span class="brand-mark"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span>
-      <span>Brf Demobacken</span>
-    </a>
+    <a href="/" class="brand"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M2 12L15 2l13 10v16H2z" fill="#9c3b2e"/><path d="M7 14h6v6H7zM17 14h6v6h-6z" fill="#ffc62e"/><path d="M12 28v-5h6v5z" fill="#fff"/></svg>Brf Demobacken</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Meny</button>
     <ul class="nav-links" id="navLinks">
-      <li><a href="om.html" data-nav>Om föreningen</a></li>
-      <li><a href="nyheter.html" data-nav>Nyheter</a></li>
-      <li><a href="boende.html" data-nav>Boende</a></li>
-      <li><a href="kopare.html" data-nav>Köpare &amp; mäklare</a></li>
-      <li><a href="styrelsen.html" data-nav>Styrelsen</a></li>
-      <li><a href="kontakt.html" data-nav>Kontakt</a></li>
+      <li><a href="/om">Om föreningen</a></li>
+      <li><a href="/nyheter">Nyheter</a></li>
+      <li><a href="/boende">För boende</a></li>
+      <li><a href="/kopare">Köpare &amp; mäklare</a></li>
+      <li><a href="/styrelsen">Styrelsen</a></li>
+      <li><a href="/kontakt">Kontakt</a></li>
     </ul>
-    <button class="nav-toggle" id="navToggle" aria-label="Öppna meny" aria-expanded="false"><span></span></button>
   </div>
 </nav>
 
-<header class="page-header">
-  <div class="container">
-    <span class="crumb"><a href="index.html">Hem</a><span class="sep">/</span><span>Kontakt</span></span>
-    <h1><em>Hör av</em> dig.</h1>
-    <p class="lede">Felanmälan görs via Exempel Förvaltning. För övriga frågor — välkommen att skriva till styrelsen.</p>
+<header class="under">
+  <div class="ytter">
+    <div class="txt">
+      <nav class="smulor" aria-label="Du är här"><a href="/">Hem</a><span aria-hidden="true">/</span><span>Kontakt</span></nav>
+      <h1>Hör av dig</h1>
+      <p class="lede">Skriv till styrelsen så får du svar inom tre arbetsdagar. Är något trasigt? <a href="/boende/felanmalan">Gör en felanmälan</a>.</p>
+    </div>
+    <figure><img src="/bilder/kontakt.svg" alt="En granne lägger ett brev i styrelsens postlåda i porten." width="1300" height="500"></figure>
   </div>
 </header>
 
-<section class="first">
-  <div class="container">
-    <div class="contact-grid">
-      <div class="contact-info reveal">
-        <div class="info-block">
-          <div class="info-label">Adress</div>
-          <div class="info-value">Demovägen 12<br/>123 45 Demostad</div>
-          <div class="info-sub">Postlådan finns i porten till vänster.</div>
-        </div>
-        <div class="info-block">
-          <div class="info-label">E-post</div>
-          <div class="info-value"><a href="mailto:styrelsen@brfdemobacken.se" style="border-bottom:1px solid var(--rule-strong);">styrelsen@brfdemobacken.se</a></div>
-          <div class="info-sub">Svar inom tre arbetsdagar.</div>
-        </div>
-        <div class="info-block">
-          <div class="info-label">Felanmälan dygnet runt</div>
-          <div class="info-value">Exempel Förvaltning</div>
-          <div class="info-sub">08–123 45 67 · exempel.se</div>
-        </div>
-        <div class="map" role="img" aria-label="Karta över Demovägen 12">
-          <div class="map-pin">
-            <div class="pin-dot"></div>
-            <div class="pin-label">Demovägen 12</div>
-          </div>
-        </div>
-      </div>
-
-      <form class="contact-form reveal delay-1" id="contactForm" novalidate>
-        <div class="form-row">
-          <div class="field">
-            <label for="f-name">Namn</label>
-            <input id="f-name" name="name" type="text" autocomplete="name" required />
-            <div class="err" data-err></div>
-          </div>
-          <div class="field">
-            <label for="f-email">E-post</label>
-            <input id="f-email" name="email" type="email" autocomplete="email" required />
-            <div class="err" data-err></div>
-          </div>
-        </div>
-        <div class="field">
-          <label for="f-subject">Ämne</label>
-          <input id="f-subject" name="subject" type="text" required />
-          <div class="err" data-err></div>
-        </div>
-        <div class="field">
-          <label for="f-message">Meddelande</label>
-          <textarea id="f-message" name="message" rows="5" required></textarea>
-          <div class="err" data-err></div>
-        </div>
-        <button type="submit" class="btn">Skicka meddelande</button>
-        <div class="form-success" id="formSuccess">
-          Tack för ditt meddelande. Styrelsen återkommer inom kort.
-        </div>
-      </form>
-    </div>
-  </div>
-</section>
+<main id="innehall" class="ytter innehall">
+<div class="tvaa">
+  <dl class="fakta">
+    <div><dt>Adress</dt><dd>Demovägen 12<br>123 45 Demostad</dd></div>
+    <div><dt>Postlåda</dt><dd>I porten, till vänster</dd></div>
+    <div><dt>E-post</dt><dd><a href="mailto:styrelsen@brfdemobacken.example">styrelsen@<wbr>brfdemobacken.example</a></dd></div>
+    <div><dt>Akuta fel, dygnet runt</dt><dd><a href="tel:+46846500411">08-465 004 11</a></dd></div>
+  </dl>
+  <form class="formular" id="contactForm" novalidate>
+    <div class="form-row"><div class="field"><label for="f-name">Namn</label><input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name"><div class="err" id="e-name"></div></div><div class="field"><label for="f-email">E-post</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><div class="err" id="e-email"></div></div></div>
+    <div class="field"><label for="f-subject">Vad gäller det?</label><input id="f-subject" name="subject" type="text" required aria-describedby="e-subject"><div class="err" id="e-subject"></div></div>
+    <div class="field"><label for="f-message">Meddelande</label><textarea id="f-message" name="message" rows="5" required aria-describedby="e-message"></textarea><div class="err" id="e-message"></div></div>
+    <button type="submit" class="btn mork">Skicka meddelandet</button>
+    <p class="form-success" id="formSuccess" role="status" hidden>Formuläret är rätt ifyllt. Det här är en demo, så inget skickades. På er egen webbplats hamnar meddelandet i styrelsens inkorg.</p>
+  </form>
+</div>
+</main>
 
 <footer>
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><span>Bostadsrättsföreningen Demobacken</span></div>
-        <p>Demovägen 12, 123 45 Demostad<br/>Org.nr 769600–0000</p>
+  <div class="ytter">
+    <div class="fot">
+      <div>
+        <p class="namn">Brf Demobacken</p>
+        <p>Demovägen 12, 123 45 Demostad<br>Organisationsnummer 769600-0000</p>
       </div>
-      <div class="footer-col">
-        <h4>För boende</h4>
+      <div>
+        <h2>För boende</h2>
         <ul>
           <li><a href="/boende/felanmalan">Felanmälan</a></li>
-          <li><a href="/boende/tvattstuga">Boka tvättstuga</a></li>
+          <li><a href="/boende/tvattstuga">Boka tvättstugan</a></li>
           <li><a href="/boende/ordningsregler">Ordningsregler</a></li>
+          <li><a href="/boende/renovering">Renovering</a></li>
           <li><a href="/boende/dokument/">Dokument</a></li>
         </ul>
       </div>
-      <div class="footer-col">
-        <h4>Förening</h4>
+      <div>
+        <h2>Föreningen</h2>
         <ul>
-          <li><a href="om.html">Om oss</a></li>
-          <li><a href="styrelsen.html">Styrelsen</a></li>
-          <li><a href="kopare.html">Köpare &amp; mäklare</a></li>
-          <li><a href="kontakt.html">Kontakt</a></li>
+          <li><a href="/om">Om föreningen</a></li>
+          <li><a href="/nyheter">Nyheter</a></li>
+          <li><a href="/styrelsen">Styrelsen</a></li>
+          <li><a href="/kopare">Köpare &amp; mäklare</a></li>
+          <li><a href="/kontakt">Kontakt</a></li>
         </ul>
       </div>
     </div>
-    <div class="footer-bottom">
-      <span>© <span id="year"></span> Brf Demobacken. Alla rättigheter förbehållna.</span>
-      <span class="built">Hemsida av <a href="https://danielssongentry.se" target="_blank" rel="noopener">Danielsson &amp; Gentry</a></span>
+    <div class="fot-botten">
+      <span>© <span id="year">2026</span> Brf Demobacken</span>
+      <span>Hemsida av <a href="https://danielssongentry.se">Danielsson &amp; Gentry</a></span>
     </div>
   </div>
 </footer>
-
-<script src="script.js"></script>
+<script src="/script.js" defer></script>
 </body>
 </html>
