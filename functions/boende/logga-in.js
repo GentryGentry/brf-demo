@@ -14,25 +14,20 @@ function loginPage({ next, error, status = 200 }) {
   const alert = error
     ? `<p class="form-alert" role="alert">${esc(error)}</p>`
     : '';
-  const body = `<section class="first">
-  <div class="container narrow">
-    <form class="login-card" method="post" action="/boende/logga-in" autocomplete="on">
-      ${alert}
-      <input type="hidden" name="next" value="${esc(next)}" />
-      <div class="field">
-        <label for="password">Lösenord för medlemmar</label>
-        <input id="password" name="password" type="password" autocomplete="current-password" maxlength="256" required autofocus />
-      </div>
-      <button class="btn" type="submit">Logga in</button>
-      <a class="login-back" href="/">← Till startsidan</a>
-    </form>
+  const body = `<form class="formular login" method="post" action="/boende/logga-in" autocomplete="on">
+  ${alert}
+  <input type="hidden" name="next" value="${esc(next)}">
+  <div class="field">
+    <label for="password">Föreningens lösenord</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" maxlength="256" required>
   </div>
-</section>`;
+  <button class="btn" type="submit">Logga in</button>
+</form>`;
   return new Response(renderPage({
     title: 'Logga in',
     description: 'Inloggning för medlemmar i Brf Demobacken.',
-    crumb: '<a href="/">Hem</a><span class="sep">/</span><a href="/boende">För boende</a><span class="sep">/</span><span>Logga in</span>',
-    h1: 'Endast för <em>medlemmar</em>.',
+    crumb: '<a href="/">Hem</a><span aria-hidden="true">/</span><a href="/boende">För boende</a><span aria-hidden="true">/</span><span>Logga in</span>',
+    h1: 'Endast för medlemmar',
     lede: 'Dokumenten är skyddade. Ange föreningens gemensamma lösenord för att komma in.',
     body,
   }), { status, headers: HEADERS });

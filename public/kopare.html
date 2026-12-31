@@ -1,142 +1,95 @@
 <!DOCTYPE html>
 <html lang="sv">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Köpare &amp; mäklare — Brf Demobacken</title>
-<meta name="description" content="Information för köpare och mäklare. Avgift, stadgar och ekonomi." />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Köpare &amp; mäklare – Brf Demobacken</title>
+<meta name="description" content="Information till köpare och mäklare om Brf Demobacken.">
+<meta name="theme-color" content="#f1f2f0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/typsnitt/hedvig-letters-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/typsnitt/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
 </head>
-<body class="subpage">
-
-<nav class="nav" id="nav" aria-label="Huvudmeny">
-  <div class="nav-inner">
-    <a href="index.html" class="brand" aria-label="Brf Demobacken — hem">
-      <span class="brand-mark"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span>
-      <span>Brf Demobacken</span>
-    </a>
+<body>
+<a class="hoppa" href="#innehall">Hoppa till innehållet</a>
+<header class="topp">
+  <p class="demo">Exempelwebbplats med en påhittad förening. <a href="https://danielssongentry.se">Byggd av Danielsson &amp; Gentry</a></p>
+  <nav class="nav-inner" aria-label="Huvudmeny">
+    <a href="/" class="brand">Brf Demobacken</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Meny</button>
     <ul class="nav-links" id="navLinks">
-      <li><a href="om.html" data-nav>Om föreningen</a></li>
-      <li><a href="nyheter.html" data-nav>Nyheter</a></li>
-      <li><a href="boende.html" data-nav>Boende</a></li>
-      <li><a href="kopare.html" data-nav>Köpare &amp; mäklare</a></li>
-      <li><a href="styrelsen.html" data-nav>Styrelsen</a></li>
-      <li><a href="kontakt.html" data-nav>Kontakt</a></li>
+      <li><a href="/om">Om föreningen</a></li>
+      <li><a href="/nyheter">Nyheter</a></li>
+      <li><a href="/boende">För boende</a></li>
+      <li><a href="/kopare">Köpare &amp; mäklare</a></li>
+      <li><a href="/styrelsen">Styrelsen</a></li>
+      <li><a href="/kontakt">Kontakt</a></li>
+      <li><a class="btn" href="/boende/felanmalan">Anmäl ett fel</a></li>
     </ul>
-    <button class="nav-toggle" id="navToggle" aria-label="Öppna meny" aria-expanded="false"><span></span></button>
-  </div>
-</nav>
-
-<header class="page-header">
-  <div class="container">
-    <span class="crumb"><a href="index.html">Hem</a><span class="sep">/</span><span>Köpare &amp; mäklare</span></span>
-    <h1>För dig som funderar på att <em>flytta in</em>.</h1>
-    <p class="lede">Brf Demobacken är en äkta bostadsrättsförening med stabil ekonomi och låg belåning.</p>
-  </div>
+  </nav>
 </header>
 
-<section class="buyers first">
-  <div class="container">
-    <div class="buyers-grid">
-      <div class="reveal">
-        <p class="lede">Vi godkänner medlemskap för fysiska personer som ska bo permanent i lägenheten. Juridiska personer godkänns inte.</p>
-        <p style="color:rgba(255,255,255,.7); margin-top:24px;">Mäklarbild beställs via Exempel Förvaltning. Frågor om föreningen besvaras gärna av styrelsen — kontakta oss på <a href="mailto:styrelsen@brfdemobacken.se" style="color:var(--gold); border-bottom:1px solid currentColor;">styrelsen@brfdemobacken.se</a>.</p>
-
-        <div class="buyers-stats">
-          <div class="stat">
-            <div class="stat-value">4 200<sup>kr</sup></div>
-            <div class="stat-label">Genomsnittlig avgift / mån</div>
-          </div>
-          <div class="stat">
-            <div class="stat-value">48</div>
-            <div class="stat-label">Bostadsrätter</div>
-          </div>
-          <div class="stat">
-            <div class="stat-value" style="font-size:1.5rem;">769600&shy;–0000</div>
-            <div class="stat-label">Org. nummer</div>
-          </div>
-        </div>
-      </div>
-      <div class="reveal delay-1">
-        <div class="downloads">
-          <a href="#" class="download">
-            <div class="download-icon" aria-hidden="true">
-              <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M9 4h14l4 4v24H9z"/><path d="M23 4v4h4"/><path d="M18 14v10M14 20l4 4 4-4"/>
-              </svg>
-            </div>
-            <div class="download-body">
-              <div class="download-title">Årsredovisning 2025</div>
-              <div class="download-meta">PDF · 2,4 MB</div>
-            </div>
-            <span class="download-arrow">↓</span>
-          </a>
-          <a href="#" class="download">
-            <div class="download-icon" aria-hidden="true">
-              <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M9 4h14l4 4v24H9z"/><path d="M23 4v4h4"/><path d="M18 14v10M14 20l4 4 4-4"/>
-              </svg>
-            </div>
-            <div class="download-body">
-              <div class="download-title">Föreningens stadgar</div>
-              <div class="download-meta">PDF · 0,6 MB</div>
-            </div>
-            <span class="download-arrow">↓</span>
-          </a>
-          <a href="#" class="download">
-            <div class="download-icon" aria-hidden="true">
-              <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M9 4h14l4 4v24H9z"/><path d="M23 4v4h4"/><path d="M18 14v10M14 20l4 4 4-4"/>
-              </svg>
-            </div>
-            <div class="download-body">
-              <div class="download-title">Energideklaration</div>
-              <div class="download-meta">PDF · 0,4 MB</div>
-            </div>
-            <span class="download-arrow">↓</span>
-          </a>
-        </div>
-      </div>
-    </div>
+<main id="innehall">
+<div class="ytter sidhuvud">
+  <h1>Köpa lägenhet i huset</h1>
+  <p class="lede">En äkta bostadsrättsförening med stabil ekonomi och låg belåning.</p>
+</div>
+<div class="ytter innehall">
+<div class="tvaa">
+  <div class="flode">
+    <p>Vi godkänner medlemskap för fysiska personer som ska bo permanent i lägenheten. Juridiska personer godkänns inte.</p>
+    <p>Mäklarbild beställs via Exempel Förvaltning. Frågor om föreningen svarar styrelsen på: <a href="mailto:styrelsen@brfdemobacken.example">styrelsen@brfdemobacken.example</a>.</p>
+    <ul class="filer">
+      <li><a href="/dokument/arsredovisning-exempel.pdf">Årsredovisning 2025 <span>PDF, exempelsida</span></a></li>
+      <li><a href="/dokument/stadgar-exempel.pdf">Föreningens stadgar <span>PDF, exempelsida</span></a></li>
+      <li><a href="/dokument/energideklaration-exempel.pdf">Energideklaration <span>PDF, exempelsida</span></a></li>
+    </ul>
   </div>
-</section>
+  <dl class="fakta">
+    <div><dt>Avgift i genomsnitt</dt><dd>4&nbsp;200 kr/mån</dd></div>
+    <div><dt>Bostadsrätter</dt><dd>48</dd></div>
+    <div><dt>Juridisk person som köpare</dt><dd>Nej</dd></div>
+    <div><dt>Organisationsnummer</dt><dd>769600-0000</dd></div>
+  </dl>
+</div>
+</div>
+</main>
 
 <footer>
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><span>Bostadsrättsföreningen Demobacken</span></div>
-        <p>Demovägen 12, 123 45 Demostad<br/>Org.nr 769600–0000</p>
+  <div class="ytter">
+    <div class="fot">
+      <div>
+        <p class="namn">Brf Demobacken</p>
+        <p>Demovägen 12, 123 45 Demostad<br>Organisationsnummer 769600-0000</p>
       </div>
-      <div class="footer-col">
-        <h4>För boende</h4>
+      <div>
+        <h2>För boende</h2>
         <ul>
           <li><a href="/boende/felanmalan">Felanmälan</a></li>
-          <li><a href="/boende/tvattstuga">Boka tvättstuga</a></li>
+          <li><a href="/boende/tvattstuga">Boka tvättstugan</a></li>
           <li><a href="/boende/ordningsregler">Ordningsregler</a></li>
+          <li><a href="/boende/renovering">Renovering</a></li>
           <li><a href="/boende/dokument/">Dokument</a></li>
         </ul>
       </div>
-      <div class="footer-col">
-        <h4>Förening</h4>
+      <div>
+        <h2>Föreningen</h2>
         <ul>
-          <li><a href="om.html">Om oss</a></li>
-          <li><a href="styrelsen.html">Styrelsen</a></li>
-          <li><a href="kopare.html">Köpare &amp; mäklare</a></li>
-          <li><a href="kontakt.html">Kontakt</a></li>
+          <li><a href="/om">Om föreningen</a></li>
+          <li><a href="/nyheter">Nyheter</a></li>
+          <li><a href="/styrelsen">Styrelsen</a></li>
+          <li><a href="/kopare">Köpare &amp; mäklare</a></li>
+          <li><a href="/kontakt">Kontakt</a></li>
         </ul>
       </div>
     </div>
-    <div class="footer-bottom">
-      <span>© <span id="year"></span> Brf Demobacken. Alla rättigheter förbehållna.</span>
-      <span class="built">Hemsida av <a href="https://danielssongentry.se" target="_blank" rel="noopener">Danielsson &amp; Gentry</a></span>
+    <div class="fot-botten">
+      <span>© <span id="year">2026</span> Brf Demobacken</span>
+      <span>Hemsida av <a href="https://danielssongentry.se">Danielsson &amp; Gentry</a></span>
     </div>
   </div>
 </footer>
-
-<script src="script.js"></script>
+<script src="/script.js" defer></script>
 </body>
 </html>

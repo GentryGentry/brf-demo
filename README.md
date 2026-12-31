@@ -3,11 +3,30 @@
 Statisk sajt (HTML/CSS/JS, inget byggsteg) med en lösenordsskyddad medlemsdel.
 Sajten ligger i `public/`, serverlogiken i `functions/` (Cloudflare Pages Functions).
 
+## Så hänger designen ihop
+
+- Huset är en egen 3D-modell i Blender, byggd med skript i `verktyg/3d/`: `scen.py` (huset, rummen,
+  ljuset), `film.py` (kameraåkningen), `allt.py` (renderar allt, cirka tre timmar på fyra kärnor) och `koda.py`
+  (gör om till webbformat och packar filmen). `extra.py` och `inne.py` tar några kompletterande rutor. Inga köpta bilder eller modeller.
+- `public/film/` är kameraåkningen bild för bild, `l` för liggande och `p` för stående skärm.
+  `public/bilder/` är husets fyra tider på dygnet och det öppnade huset. 3D används bara i skrollfilmen.
+  De äldre rumsbilderna ligger kvar i `verktyg/3d/rumsbilder/` men visas inte på sajten.
+- `public/film.js` styr startsidan: scrollen spelar filmen, reglaget byter dagsljus och rummen går att öppna.
+  Rummens klickytor ligger i `PLATS` och kommer från `punkter.json` som `allt.py` skriver.
+- Filmen är packad i fyra filer per format, tätast där bilden rör sig fort (`tidlista.py`, `tatt.py`). `*-rorelse.bin`
+  säger hur bilden rör sig mellan två rutor. Grafikkortet räknar fram lägena däremellan, så att skrollen glider.
+  Lägg inte in ett `_routes.json` med undantag för bilderna: då går det att ta sig runt låset på dokumenten (provat).
+- `public/script.js` är gemensam: meny, tvättbokning och kontaktformulär (båda är demo, inget sparas eller skickas).
+- `public/styles.css` är allt utseende. Typsnitten (öppen licens, SIL OFL) ligger i `public/typsnitt/`,
+  så sajten hämtar ingenting från Google eller andra tjänster.
+- Menyn och sidfoten finns i varje HTML-fil och i `functions/_lib/layout.js`. Ändra på alla ställen.
+- Telefonnumren 08-465 004 10 och 11 ligger i PTS nummerserie för påhittade nummer.
+
 ## Vad som är öppet och vad som är låst
 
 | Sökväg | Status |
 |---|---|
-| `/`, `/boende`, `/boende/felanmalan`, `/boende/tvattstuga`, `/boende/ordningsregler` | Öppet |
+| `/`, `/boende`, `/boende/felanmalan`, `/boende/tvattstuga`, `/boende/ordningsregler`, `/boende/renovering`, `/dokument/*-exempel.pdf` | Öppet |
 | `/boende/dokument` och **allt under** (inkl. PDF:er) | Kräver inloggning |
 | `/boende/logga-in`, `/boende/logga-ut` | Inloggning / utloggning |
 
