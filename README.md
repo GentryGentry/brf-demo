@@ -12,7 +12,8 @@ Sajten ligger i `public/`, serverlogiken i `functions/` (Cloudflare Pages Functi
   `public/bilder/` är stillbilderna: huset vid fyra tider på dygnet, det öppnade huset och rummen.
 - `public/film.js` styr startsidan: scrollen spelar filmen, reglaget byter dagsljus och rummen går att öppna.
   Rummens klickytor ligger i `PLATS` och kommer från `punkter.json` som `allt.py` skriver.
-- Filmen är packad i fyra filer per format. Då blir det fyra anrop per besök i stället för ett nittiotal.
+- Filmen är packad i fyra filer per format, tätast där bilden rör sig fort (`tidlista.py`, `tatt.py`). `*-rorelse.bin`
+  säger hur bilden rör sig mellan två rutor. Grafikkortet räknar fram lägena däremellan, så att skrollen glider.
   Lägg inte in ett `_routes.json` med undantag för bilderna: då går det att ta sig runt låset på dokumenten (provat).
 - `public/script.js` är gemensam: meny, tvättbokning och kontaktformulär (båda är demo, inget sparas eller skickas).
 - `public/styles.css` är allt utseende. Typsnitten (öppen licens, SIL OFL) ligger i `public/typsnitt/`,

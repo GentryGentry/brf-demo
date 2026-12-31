@@ -12,34 +12,33 @@ for f in sorted(os.listdir(U)):
     n,e=os.path.splitext(f)
     if e!='.png': continue
     a=f'{U}/{f}'
-    if n[0] in 'lp' and n[1:4].isdigit():
-        if ny(a,f'{P}/film/{n}.avif'): Image.open(a).convert('RGB').save(f'{P}/film/{n}.avif',quality=62,speed=int(os.environ.get('FART','4')))
-    elif n.startswith('still-'): bild(a,f'{P}/bilder/rum-{n[6:]}')
+    if n[0]+n[1:2] in ('l_','p_') or n[1:4].isdigit(): continue
+    if n.startswith('still-'): bild(a,f'{P}/bilder/rum-{n[6:]}')
     else: bild(a,f'{P}/bilder/{n}',jpg=n.startswith('tid-skymning'))
-# Packar filmen i fyra filer per format: var fjärde bild först, sedan tätare.
-# Varje ruta: bildnummer (uint16), längd (uint32), sedan AVIF-data. Slår ihop ~90 anrop till 4.
-import struct
-TIDER={}
+# Filmen: rutorna i tidlista.py packas i fyra filer per format, var åttonde bild först och sedan tätare.
+# Varje ruta: nummer (uint16), längd (uint32), AVIF-data. Rörelsen mellan rutorna sparas i <format>-rorelse.bin.
+import struct,gzip,io,json,re
+import cv2,numpy as np
+from concurrent.futures import ThreadPoolExecutor
+from tidlista import lista
+from flode import flode,mitt
+FB,FH=96,54; TIDER={}; KV=int(os.environ.get('KVALITET','55'))
+def avif(fil):
+    b=io.BytesIO(); Image.open(fil).convert('RGB').save(b,'AVIF',quality=KV,speed=int(os.environ.get('FART','4'))); return b.getvalue()
+def par(q):
+    a,b=(cv2.imread(x) for x in q); f,r=flode(a,b); M=cv2.resize(cv2.medianBlur(mitt(f,r),5),(FB,FH),interpolation=cv2.INTER_AREA)
+    sk=max(float(np.abs(M).max()),1e-3); return struct.pack('<f',sk)+np.clip(np.round(M/sk*127)+128,0,255).astype(np.uint8).tobytes()
 for f in 'lp':
-    r=sorted(x for x in os.listdir(P+'/film') if x[0]==f and x[1:4].isdigit() and x.endswith('.avif')); n=len(r)
-    if not n: continue
-    # Rutornas plats i filmen (0..1), skrivs in i film.js. Rutor med b ligger halvvägs till nästa.
-    hel=sum(len(x)==9 for x in r); A={'l':62,'p':36}[f]
-    def tid(x):
-        i=int(x[1:4])+(.5 if len(x)>9 else 0); return .70*i/(A-1) if i<=A-1 else .78+.22*(i-A+1)/(hel-A)
-    r.sort(key=tid); TIDER[f]=[round(tid(x),4) for x in r]
-    G=[[],[],[],[]];tagna=set()
-    for k,steg in enumerate((8,4,2,1)):
-        for i in range(0,n,steg):
-            if i not in tagna: tagna.add(i);G[k].append(i)
-        if k==0 and n-1 not in tagna: tagna.add(n-1);G[0].append(n-1)
-    for k,g in enumerate(G):
+    L=[(t,f'{U}/{n}.png') for t,n in lista(f)]; L=[x for x in L if os.path.exists(x[1])]; n=len(L)
+    TIDER[f]=[round(t,4) for t,_ in L]
+    with ThreadPoolExecutor(4) as ex: D=list(ex.map(avif,[x[1] for x in L])); R=list(ex.map(par,[(x[1],y[1]) for x,y in zip(L,L[1:])]))
+    tagna=set()
+    for k,steg in enumerate((12,4,2,1)):
         with open(f'{P}/film/{f}{k}.bin','wb') as ut:
-            for i in g:
-                d=open(f'{P}/film/{r[i]}','rb').read();ut.write(struct.pack('<HI',i,len(d))+d)
-    if '--behall' not in sys.argv:
-        for x in r: os.remove(f'{P}/film/{x}')
+            for i in range(0,n,steg):
+                if i in tagna: continue
+                tagna.add(i); ut.write(struct.pack('<HI',i,len(D[i]))+D[i])
+    open(f'{P}/film/{f}-rorelse.bin','wb').write(gzip.compress(b''.join(R),9,mtime=0)); print(f,n,'rutor',sum(map(len,D))//1000,'kB')
 js=os.path.join(P,'film.js')
-if os.path.exists(js) and TIDER:
-    import re,json
+if os.path.exists(js):
     t=open(js).read(); t=re.sub(r'/\*TIDER\*/.*?/\*SLUT\*/',lambda m:'/*TIDER*/'+json.dumps(TIDER,separators=(',',':'))+'/*SLUT*/',t); open(js,'w').write(t)
