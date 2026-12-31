@@ -9,7 +9,7 @@
   // När i filmen (0..1) varje ruta är tagen. Skrivs av verktyg/3d/koda.py.
   const TIDER = /*TIDER*/{"l":[0.0,0.0115,0.023,0.0344,0.0459,0.0574,0.0689,0.0803,0.0918,0.1033,0.1148,0.1262,0.1377,0.1492,0.1607,0.1721,0.1836,0.1951,0.2066,0.218,0.2295,0.241,0.2525,0.2639,0.2754,0.2869,0.2984,0.3098,0.3213,0.3328,0.3443,0.3557,0.3672,0.3787,0.3844,0.3902,0.3959,0.4016,0.4074,0.4102,0.4131,0.416,0.4189,0.4217,0.4246,0.4275,0.4303,0.4332,0.4361,0.4389,0.4418,0.4447,0.4475,0.4504,0.4533,0.4561,0.459,0.4609,0.4628,0.4648,0.4667,0.4686,0.4705,0.4724,0.4743,0.4762,0.4781,0.4801,0.482,0.4839,0.4858,0.4877,0.4896,0.4915,0.4934,0.4954,0.4973,0.4992,0.5011,0.503,0.5049,0.5107,0.5164,0.5279,0.5393,0.5508,0.5623,0.5738,0.5852,0.5967,0.6082,0.6197,0.6311,0.6426,0.6541,0.6656,0.677,0.6885,0.7,0.74,0.74,0.78,0.78,0.7885,0.7969,0.8054,0.8138,0.8181,0.8223,0.8265,0.8308,0.835,0.8392,0.8435,0.8477,0.8505,0.8533,0.8562,0.859,0.8618,0.8646,0.8674,0.8703,0.8731,0.8759,0.8787,0.8815,0.8837,0.8858,0.8879,0.89,0.8921,0.8942,0.8963,0.8985,0.9006,0.9027,0.9048,0.9069,0.909,0.9112,0.9133,0.9154,0.9171,0.9188,0.9205,0.9222,0.9238,0.9255,0.9272,0.9289,0.9306,0.9323,0.934,0.9357,0.9374,0.9391,0.9408,0.9425,0.9442,0.9458,0.9475,0.9492,0.9509,0.9526,0.9543,0.956,0.9577,0.9594,0.9611,0.9628,0.9645,0.9662,0.9678,0.9695,0.9712,0.9729,0.9746,0.9767,0.9788,0.981,0.9831,0.9859,0.9887,0.9915,1.0],"p":[0.0,0.02,0.04,0.06,0.08,0.1,0.12,0.14,0.16,0.18,0.2,0.22,0.24,0.26,0.28,0.3,0.32,0.34,0.36,0.37,0.38,0.39,0.395,0.4,0.405,0.41,0.415,0.42,0.4233,0.4267,0.43,0.4333,0.4367,0.44,0.4433,0.4467,0.45,0.4525,0.455,0.4575,0.46,0.4625,0.465,0.4675,0.47,0.4725,0.475,0.4775,0.48,0.4825,0.485,0.4875,0.49,0.4925,0.495,0.4975,0.5,0.51,0.52,0.54,0.56,0.58,0.6,0.62,0.64,0.66,0.68,0.7,0.74,0.78,0.7938,0.8075,0.8144,0.8213,0.8258,0.8304,0.835,0.8396,0.8442,0.8488,0.8522,0.8556,0.8591,0.8625,0.8659,0.8694,0.8728,0.8762,0.879,0.8818,0.8845,0.8872,0.89,0.8928,0.8955,0.8982,0.901,0.9038,0.906,0.9083,0.9106,0.9129,0.9152,0.9175,0.9195,0.9214,0.9234,0.9254,0.9273,0.9293,0.9313,0.9332,0.9352,0.9371,0.9391,0.9411,0.943,0.945,0.947,0.9489,0.9509,0.9529,0.9548,0.9568,0.9587,0.9607,0.9627,0.9646,0.9666,0.9686,0.9705,0.9725,0.9753,0.978,0.9808,0.9835,0.9863,0.9931,1.0]}/*SLUT*/;
   // Byts av koda.py när filmen görs om, annars kan webbläsaren blanda gamla och nya filer.
-  const VER = /*VER*/'8e770147'/*SLUT*/;
+  const VER = /*VER*/'3f9849c7'/*SLUT*/;
   const SET = { l: { n: TIDER.l.length, w: 1280, h: 720 }, p: { n: TIDER.p.length, w: 576, h: 1024 } };
   // Rummens plats i bilden där huset är öppet (vänster, topp, höger, botten i delar av bilden).
   const PLATS = /*PLATS*/{"l":{"tvattstuga":[0.1952,0.7951,0.3829,0.9493],"styrelsen":[0.3878,0.7954,0.568,0.9497],"dokument":[0.6765,0.7958,0.8591,0.9503],"felanmalan":[0.1921,0.5802,0.3817,0.7378],"ordningsregler":[0.1889,0.3609,0.3805,0.5219],"renovering":[0.1857,0.1371,0.3792,0.3015],"kopare":[0.3843,0.1369,0.5701,0.3015],"boende":[0.3855,0.3609,0.5694,0.522]},"p":{"tvattstuga":[0.1394,0.6474,0.4524,0.7282],"styrelsen":[0.4595,0.6477,0.7606,0.7286],"dokument":[0.94,0.6481,1.2464,0.7292],"felanmalan":[0.1353,0.5343,0.4518,0.6171],"ordningsregler":[0.1311,0.4186,0.4512,0.5035],"renovering":[0.1267,0.3001,0.4507,0.3872],"kopare":[0.4581,0.2999,0.7699,0.3872],"boende":[0.4586,0.4186,0.7667,0.5036]}}/*SLUT*/;
@@ -19,9 +19,10 @@
 
   // ---- Scroll till filmens tid, med pauser där det finns något att läsa ----
   // Mjuk kurva genom punkterna: farten går ner till noll vid pauserna i stället för att tvärstanna.
-  const VAG = [[0, 0], [0.05, 0], [0.3, 0.36], [0.36, 0.40], [0.54, OPPET], [0.78, OPPET], [0.95, 1], [1, 1]];
+  const VAG = [[0, 0], [0.03, 0.07], [0.29, 0.36], [0.36, 0.40], [0.54, OPPET], [0.78, OPPET], [0.95, 1], [1, 1]];
   const lut = VAG.slice(1).map((v, i) => (v[1] - VAG[i][1]) / (v[0] - VAG[i][0]));
   const tang = VAG.map((_, i) => (i && i < lut.length && lut[i - 1] * lut[i] > 0 ? 2 / (1 / lut[i - 1] + 1 / lut[i]) : 0));
+  tang[0] = lut[0] * 1.4; // huset ska röra sig vid första skrollen
   function tidAv(p) {
     let i = 0; while (i < VAG.length - 2 && p > VAG[i + 1][0]) i++;
     const h = VAG[i + 1][0] - VAG[i][0], u = klam((p - VAG[i][0]) / h), v = u * u, w = v * u;
@@ -31,11 +32,13 @@
   // ---- Grafikkortet ritar. Två rutor vrids mot varandra längs rörelsen mellan dem, så bilden glider i stället för att hoppa. ----
   let gl, U, texturer = new Map(), tid2d = null;
   const VS = 'attribute vec2 p;uniform vec2 k;varying vec2 u;void main(){u=vec2(p.x,1.-p.y);gl_Position=vec4((p*2.-1.)*k,0.,1.);}';
-  const FS = `precision highp float;varying vec2 u;uniform sampler2D A,B,F;uniform float t,al;uniform vec2 sk;
+  const FS = `precision highp float;varying vec2 u;uniform sampler2D A,B,F;uniform float t,al,lj;uniform vec2 sk,sk2;
+    vec2 rorelse(sampler2D s,vec2 k){return (texture2D(s,u).ra*255.-128.)/127.*k;}
     float inne(vec2 q){vec2 s=step(vec2(0.),q)*step(q,vec2(1.));return s.x*s.y;}
     void main(){
+      if(lj>=0.){gl_FragColor=vec4(texture2D(A,u+mix(rorelse(F,sk),rorelse(B,sk2),lj)).rgb,al);return;}
       if(t<=0.){gl_FragColor=vec4(texture2D(A,u).rgb,al);return;}
-      vec2 m=(texture2D(F,u).ra*255.-128.)/127.*sk,a=u-t*m,b=u+(1.-t)*m;
+      vec2 m=rorelse(F,sk),a=u-t*m,b=u+(1.-t)*m;
       float w=mix(t,mix(1.,t,inne(a)),step(.5,inne(b)));
       gl_FragColor=vec4(mix(texture2D(A,a).rgb,texture2D(B,b).rgb,w),al);
     }`;
@@ -47,7 +50,7 @@
     gl.linkProgram(pr); gl.useProgram(pr);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW);
     const l = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
-    U = Object.fromEntries(['k', 'A', 'B', 'F', 't', 'al', 'sk'].map((n) => [n, gl.getUniformLocation(pr, n)]));
+    U = Object.fromEntries(['k', 'A', 'B', 'F', 't', 'al', 'sk', 'lj', 'sk2'].map((n) => [n, gl.getUniformLocation(pr, n)]));
     gl.uniform1i(U.A, 0); gl.uniform1i(U.B, 1); gl.uniform1i(U.F, 2);
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
     texturer = new Map();
@@ -72,12 +75,18 @@
     }
     o.slag = slag; return o.tex;
   }
-  function lagg(nA, A, bw, bh, alfa = 1, par = null) {
+  function lagg(nA, A, bw, bh, alfa = 1, par = null, ljus = null) {
     if (tid2d) { tid2d.globalAlpha = alfa; const s = Math.max(duk.width / bw, duk.height / bh); tid2d.drawImage(par && par.t > 0.5 ? par.B : A, (duk.width - bw * s) / 2, (duk.height - bh * s) / 2, bw * s, bh * s); tid2d.globalAlpha = 1; return; }
     if (!gl) return;
     const tA = textur(nA, A), tB = par && textur(par.nB, par.B), tF = par && textur('f' + par.i, par.f);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tA);
     if (par) { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tB); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, tF); gl.uniform2f(U.sk, par.sk / set.w, par.sk / set.h); }
+    if (ljus) {
+      const t1 = textur('d' + ljus.i, ljus.f), t2 = textur('d' + (ljus.i + 1), ljus.f2);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tA); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, t1); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, t2);
+      gl.uniform2f(U.sk, ljus.sk / set.w, ljus.sk / set.h); gl.uniform2f(U.sk2, ljus.sk2 / set.w, ljus.sk2 / set.h);
+    }
+    gl.uniform1f(U.lj, ljus ? ljus.t : -1);
     const s = Math.max(duk.width / bw, duk.height / bh);
     gl.uniform2f(U.k, bw * s / duk.width, bh * s / duk.height); gl.uniform1f(U.t, par ? par.t : 0); gl.uniform1f(U.al, alfa);
     if (alfa < 1) gl.enable(gl.BLEND); else gl.disable(gl.BLEND);
@@ -86,7 +95,7 @@
 
   // ---- Bilder: hämtas glest först, sedan tätare. De packas upp i egna trådar så att skrollen aldrig väntar. ----
   const GLES = 12, FB = 96, FH = 54;
-  let form = '', set, blobbar = [], klara = new Map(), floden = null, stilla = {}, omgang = 0;
+  let form = '', set, blobbar = [], klara = new Map(), floden = null, dagen = null, stilla = {}, omgang = 0;
   const vilken = () => (scen.clientWidth / scen.clientHeight < 0.9 ? 'p' : 'l');
   const laddaStilla = (namn) => stilla[form + namn] ??= (() => {
     const o = { img: new Image(), ok: false, namn: form + namn };
@@ -94,7 +103,7 @@
     o.img.decode().then(async () => { try { o.bmp = await createImageBitmap(o.img); } catch { o.bmp = o.img; } o.ok = true; begar(); }, () => {});
     return o;
   })();
-  const laggStilla = (o, alfa) => o.ok && lagg(o.namn, o.bmp, o.img.naturalWidth, o.img.naturalHeight, alfa);
+  const laggStilla = (o, alfa, ljus) => o.ok && lagg(o.namn, o.bmp, o.img.naturalWidth, o.img.naturalHeight, alfa, null, ljus);
   let tradar = null, tur = 0, saknas = false, nuI = 0; // saknas: rätt ruta var inte framme senast
   function framme(min, i, b) { if (min !== omgang) return b?.close(); if (b) { klara.set(i, b); if (saknas) begar(); } else klara.delete(i); }
   function packaUpp(i) {
@@ -112,8 +121,9 @@
   // Filmen: nummer (uint16), längd (uint32), bilddata, om och om igen. Rutorna används så fort de kommit fram.
   async function laddaFilm() {
     const min = ++omgang, f = form;
+    laddaRorelse(min, f, 'ljus');
     for (let del = 0; del < 4 && min === omgang; del++) {
-      if (del === 1) laddaFloden(min, f);
+      if (del === 1) laddaRorelse(min, f, 'rorelse');
       try {
         const lasare = (await fetch(`/film/${f}${del}.bin?v=${VER}`)).body.getReader();
         let bitar = [], har = 0, behov = 6;
@@ -136,13 +146,16 @@
       } catch { /* saknas en fil visas närmaste ruta i stället */ }
     }
   }
-  // Rörelsen mellan varje par av rutor: skala i bildpunkter (float32) och 96 x 54 riktningar
-  async function laddaFloden(min, f) {
+  // Rörelse per ruta: skala i bildpunkter (float32) och 96 x 54 riktningar. 'rorelse' är från en ruta till nästa,
+  // 'ljus' är från ruta 0, så att bilderna för morgon, dag och natt kan följa kameran medan de tonas ut.
+  async function laddaRorelse(min, f, vad) {
     try {
-      let b = await (await fetch(`/film/${f}-rorelse.bin?v=${VER}`)).arrayBuffer();
+      let b = await (await fetch(`/film/${f}-${vad}.bin?v=${VER}`)).arrayBuffer();
       const h = new Uint8Array(b, 0, 2);
       if (h[0] === 0x1f && h[1] === 0x8b) b = await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
-      if (min === omgang) floden = b;
+      if (min !== omgang) return;
+      if (vad === 'ljus') dagen = b; else floden = b;
+      begar();
     } catch { /* utan rörelse visas närmaste ruta */ }
   }
   function stada(i) {
@@ -155,15 +168,20 @@
   let nuP = 0, malP = 0, nuT = 0, riktning = 1, raf = 0, W = 0, H = 0, timme = 18, forra = 0;
   const LJUS = [[0, 'natt'], [5, 'natt'], [7.5, 'morgon'], [9, 'morgon'], [11, 'dag'], [15, 'dag'], [18, 'skymning'], [20, 'skymning'], [22, 'natt'], [24, 'natt']];
   function tackning(iw, ih) { const s = Math.max(W / iw, H / ih); return [(W - iw * s) / 2, (H - ih * s) / 2, iw * s, ih * s]; }
-  function ritaFilm() {
+  const STEG = 4 + FB * FH * 2;
+  const rorelse = (buf, i) => [new Uint8Array(buf, i * STEG + 4, FB * FH * 2), new DataView(buf).getFloat32(i * STEG, true)];
+  function plats() {
     const T = TIDER[form]; let a = 0, b = T.length - 1;
     while (b - a > 1) { const m = (a + b) >> 1; if (T[m] <= nuT) a = m; else b = m; }
-    const t = klam((nuT - T[a]) / (T[b] - T[a])); stada(t < 0.5 ? a : b);
+    return [a, b, klam((nuT - T[a]) / (T[b] - T[a]))];
+  }
+  function ritaFilm() {
+    const [a, b, t] = plats(); stada(t < 0.5 ? a : b);
     const A = klara.get(a), B = klara.get(b);
     saknas = !(A && B && floden);
     if (!saknas && gl) {
-      const steg = 4 + FB * FH * 2, sk = new DataView(floden).getFloat32(a * steg, true);
-      lagg(a, A, set.w, set.h, 1, { nB: b, B, i: a, f: new Uint8Array(floden, a * steg + 4, FB * FH * 2), sk, t });
+      const [f, sk] = rorelse(floden, a);
+      lagg(a, A, set.w, set.h, 1, { nB: b, B, i: a, f, sk, t });
       const n = b + riktning; if (gl && klara.get(n) && !texturer.has(n)) textur(n, klara.get(n)); // nästa ruta i förväg
       return true;
     }
@@ -174,16 +192,19 @@
   function rita() {
     if (!W) return; slag++;
     const film = !(lugn || snal);
-    if (nuT > 0.012 && !film) return laggStilla(laddaStilla(nuT < 0.5 ? 'tid-skymning' : nuT < 0.9 ? 'oppet' : 'inne'), 1);
-    if (nuT <= 0.012) {
+    const fram = film && dagen && gl, slut = fram ? 0.07 : 0.012; // så långt in i filmen räcker övergången från besökarens ljus
+    if (nuT > slut && !film) return laggStilla(laddaStilla(nuT < 0.5 ? 'tid-skymning' : nuT < 0.9 ? 'oppet' : 'inne'), 1);
+    if (nuT < slut) {
       const i = Math.max(1, LJUS.findIndex(([h]) => h >= timme)), [a, b] = [LJUS[i - 1], LJUS[i]];
       const A = laddaStilla('tid-' + a[1]), B = laddaStilla('tid-' + b[1]);
       if (!A.ok && !B.ok) return;
       // Glid från besökarens ljus till filmens kvällsljus när åkningen börjar
-      const kvar = film ? 1 - del(0, 0.012, nuT) : 1; duk.style.opacity = 1;
-      if (kvar < 1 && !ritaFilm()) laggStilla(A.ok ? A : B, 1);
-      if (A.ok && B.ok && A !== B) { const m = del(a[0], b[0], timme); if (kvar === 1) laggStilla(A, 1); else laggStilla(A, kvar * (1 - m) / (1 - kvar * m)); laggStilla(B, kvar * m); }
-      else laggStilla(A.ok ? A : B, kvar);
+      const kvar = film ? 1 - del(0, slut, nuT) : 1; duk.style.opacity = 1;
+      let L = null;
+      if (fram && nuT > 0) { const [n, , t] = plats(), [f, sk] = rorelse(dagen, n), [f2, sk2] = rorelse(dagen, n + 1); L = { i: n, f, sk, f2, sk2, t }; }
+      if (kvar < 1 && !ritaFilm()) laggStilla(A.ok ? A : B, 1, L);
+      if (A.ok && B.ok && A !== B) { const m = del(a[0], b[0], timme); if (kvar === 1) laggStilla(A, 1, L); else laggStilla(A, kvar * (1 - m) / (1 - kvar * m), L); laggStilla(B, kvar * m, L); }
+      else laggStilla(A.ok ? A : B, kvar, L);
       return;
     }
     const skarp = 1 - klam(Math.abs(nuT - OPPET) / 0.004), O = skarp > 0 && laddaStilla('oppet');
@@ -226,7 +247,7 @@
     const f = vilken(), tat = Math.min(devicePixelRatio || 1, (f === 'l' ? 1920 : 1080) / W); // finare än bilderna är ger bara mer arbete
     const nb = Math.round(W * Math.max(1, tat)), nh = Math.round(H * Math.max(1, tat));
     if (duk.width !== nb || duk.height !== nh) { duk.width = nb; duk.height = nh; gl?.viewport(0, 0, nb, nh); }
-    if (f !== form) { form = f; set = SET[f]; blobbar = Array(set.n); klara.forEach((b) => b?.close()); klara = new Map(); floden = null; texturer.forEach((o) => gl?.deleteTexture(o.tex)); texturer.clear(); omgang++; if (igang) laddaFilm(); }
+    if (f !== form) { form = f; set = SET[f]; blobbar = Array(set.n); klara.forEach((b) => b?.close()); klara = new Map(); floden = null; dagen = null; texturer.forEach((o) => gl?.deleteTexture(o.tex)); texturer.clear(); omgang++; if (igang) laddaFilm(); }
     placera(); scrolla(); rita();
   }
   function scrolla() { const r = film.getBoundingClientRect(); malP = klam(-r.top / (r.height - H)); begar(); }
@@ -234,7 +255,7 @@
   startaGl(); matt(); addEventListener('resize', matt, { passive: true }); addEventListener('scroll', scrolla, { passive: true });
   nuP = malP; kapitel();
   const starta = () => { if (igang) return; igang = true; laddaStilla('oppet'); if (lugn || snal) laddaStilla('inne'); else laddaFilm(); };
-  if (document.readyState === 'complete') setTimeout(starta, 150); else addEventListener('load', () => setTimeout(starta, 150), { once: true });
+  if (document.readyState === 'complete') starta(); else addEventListener('load', () => starta(), { once: true });
 
   // ---- Tidsreglaget ----
   const nu = new Date(), skjut = $('#tid'), ut = $('#tid-visa'), lage = $('#lage');

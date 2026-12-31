@@ -15,7 +15,7 @@ for f in sorted(os.listdir(U)):
     if n[0]+n[1:2] in ('l_','p_') or n[1:4].isdigit(): continue
     if n.startswith('still-'): bild(a,f'{P}/bilder/rum-{n[6:]}')
     else: bild(a,f'{P}/bilder/{n}',jpg=n.startswith('tid-skymning'))
-# Filmen: rutorna i tidlista.py packas i fyra filer per format, var åttonde bild först och sedan tätare.
+# Filmen: rutorna i tidlista.py packas i fyra filer per format, de 16 första och var tolfte bild först, sedan tätare.
 # Varje ruta: nummer (uint16), längd (uint32), AVIF-data. Rörelsen mellan rutorna sparas i <format>-rorelse.bin.
 import struct,gzip,io,json,re
 import cv2,numpy as np
@@ -32,10 +32,16 @@ for f in 'lp':
     L=[(t,f'{U}/{n}.png') for t,n in lista(f)]; L=[x for x in L if os.path.exists(x[1])]; n=len(L)
     TIDER[f]=[round(t,4) for t,_ in L]
     with ThreadPoolExecutor(4) as ex: D=list(ex.map(avif,[x[1] for x in L])); R=list(ex.map(par,[(x[1],y[1]) for x,y in zip(L,L[1:])]))
+    # Rörelsen från ruta 0 till ruta 0..7, sedd från respektive ruta (för övergången från dagsljus till kväll)
+    noll=cv2.imread(L[0][1]); J=[]
+    for _,x in L[:8]:
+        M=cv2.resize(cv2.medianBlur(flode(noll,cv2.imread(x))[1],5),(FB,FH),interpolation=cv2.INTER_AREA) if J else np.zeros((FH,FB,2),np.float32)
+        sk=max(float(np.abs(M).max()),1e-3); J.append(struct.pack('<f',sk)+np.clip(np.round(M/sk*127)+128,0,255).astype(np.uint8).tobytes())
+    open(f'{P}/film/{f}-ljus.bin','wb').write(gzip.compress(b''.join(J),9,mtime=0))
     tagna=set()
     for k,steg in enumerate((12,4,2,1)):
         with open(f'{P}/film/{f}{k}.bin','wb') as ut:
-            for i in range(0,n,steg):
+            for i in ([*range(16)] if k==0 else [])+[*range(0,n,steg)]:
                 if i in tagna: continue
                 tagna.add(i); ut.write(struct.pack('<HI',i,len(D[i]))+D[i])
     open(f'{P}/film/{f}-rorelse.bin','wb').write(gzip.compress(b''.join(R),9,mtime=0)); print(f,n,'rutor',sum(map(len,D))//1000,'kB')
