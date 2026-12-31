@@ -6,7 +6,9 @@
   const film = $('.film'), scen = $('.scen'), duk = $('#duk'), cx = duk.getContext('2d', { alpha: false });
   const lugn = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const snal = navigator.connection?.saveData === true;
-  const SET = { l: { n: 88, a: 62, w: 1280, h: 720 }, p: { n: 52, a: 36, w: 576, h: 1024 } };
+  // När i filmen (0..1) varje ruta är tagen. Skrivs av verktyg/3d/koda.py.
+  const TIDER = /*TIDER*/{"l":[0.0,0.0115,0.023,0.0344,0.0459,0.0574,0.0689,0.0803,0.0918,0.1033,0.1148,0.1262,0.1377,0.1492,0.1607,0.1721,0.1836,0.1951,0.2066,0.218,0.2295,0.241,0.2525,0.2639,0.2754,0.2869,0.2984,0.3098,0.3213,0.3328,0.3443,0.3557,0.3672,0.3787,0.3902,0.3959,0.4016,0.4074,0.4131,0.4189,0.4246,0.4303,0.4361,0.4418,0.4475,0.4533,0.459,0.4648,0.4705,0.4762,0.482,0.4877,0.4934,0.4992,0.5049,0.5107,0.5164,0.5279,0.5393,0.5508,0.5623,0.5738,0.5852,0.5967,0.6082,0.6197,0.6311,0.6426,0.6541,0.6656,0.677,0.6885,0.7,0.7885,0.7969,0.8054,0.8138,0.8223,0.8308,0.8392,0.8477,0.8562,0.8646,0.8731,0.8815,0.89,0.8985,0.9069,0.9154,0.9238,0.9323,0.9408,0.9492,0.9577,0.9662,0.9746,0.9831,0.9915,1.0],"p":[0.0,0.02,0.04,0.06,0.08,0.1,0.12,0.14,0.16,0.18,0.2,0.22,0.24,0.26,0.28,0.3,0.32,0.34,0.36,0.37,0.38,0.39,0.4,0.41,0.42,0.43,0.44,0.45,0.46,0.47,0.48,0.49,0.5,0.51,0.52,0.54,0.56,0.58,0.6,0.62,0.64,0.66,0.68,0.7,0.7938,0.8075,0.8213,0.835,0.8488,0.8625,0.8762,0.89,0.9038,0.9175,0.9313,0.945,0.9587,0.9725,0.9863,1.0]}/*SLUT*/;
+  const SET = { l: { n: TIDER.l.length, w: 1280, h: 720 }, p: { n: TIDER.p.length, w: 576, h: 1024 } };
   // Rummens plats i bilden där huset är öppet (vänster, topp, höger, botten i delar av bilden).
   const PLATS = /*PLATS*/{"l":{"tvattstuga":[0.1952,0.7951,0.3829,0.9493],"styrelsen":[0.3878,0.7954,0.568,0.9497],"dokument":[0.6765,0.7958,0.8591,0.9503],"felanmalan":[0.1921,0.5802,0.3817,0.7378],"ordningsregler":[0.1889,0.3609,0.3805,0.5219],"renovering":[0.1857,0.1371,0.3792,0.3015],"kopare":[0.3843,0.1369,0.5701,0.3015],"boende":[0.3855,0.3609,0.5694,0.522]},"p":{"tvattstuga":[0.1394,0.6474,0.4524,0.7282],"styrelsen":[0.4595,0.6477,0.7606,0.7286],"dokument":[0.94,0.6481,1.2464,0.7292],"felanmalan":[0.1353,0.5343,0.4518,0.6171],"ordningsregler":[0.1311,0.4186,0.4512,0.5035],"renovering":[0.1267,0.3001,0.4507,0.3872],"kopare":[0.4581,0.2999,0.7699,0.3872],"boende":[0.4586,0.4186,0.7667,0.5036]}}/*SLUT*/;
   const OPPET = 0.70;
@@ -59,8 +61,11 @@
     for (let k = -4; k <= 9; k++) { const j = i + k * riktning; if (j >= 0 && j < set.n) packaUpp(j); }
     if (klara.size > 26) for (const [k, b] of klara) if (b && Math.abs(k - i) > 14) { b.close(); klara.delete(k); }
   }
-  const bildnr = (t) => (t <= OPPET ? (t / OPPET) * (set.a - 1) : set.a - 1 + ((t - 0.78) / 0.22 < 0 ? (t - OPPET) / 0.08 * 1 : ((t - 0.78) / 0.22) * (set.n - set.a)));
-  const onskad = () => klam(Math.round(bildnr(nuT)), 0, set.n - 1);
+  function onskad() {
+    const T = TIDER[form]; let a = 0, b = T.length - 1;
+    while (b - a > 1) { const m = (a + b) >> 1; if (T[m] <= nuT) a = m; else b = m; }
+    return nuT - T[a] < T[b] - nuT ? a : b;
+  }
 
   // ---- Rita ----
   let nuP = 0, malP = 0, nuT = 0, riktning = 1, raf = 0, W = 0, H = 0, timme = 18;
@@ -101,7 +106,7 @@
   const NAR = [[-1, 0.075], [0.17, 0.33], [0.555, 0.775], [0.925, 2]];
   function kapitel() {
     kap.forEach((k, i) => k.classList.toggle('syns', nuP >= NAR[i][0] && nuP <= NAR[i][1]));
-    skA.style.opacity = nuP < 0.36 ? 1 : 0; skB.style.opacity = nuP > 0.56 ? 1 : 0;
+    skA.style.opacity = nuP < 0.36 ? (nuP < 0.05 && (timme < 6 || timme > 21) ? 0.6 : 1) : 0; skB.style.opacity = nuP > 0.56 ? 1 : 0;
     forbi.hidden = nuP < 0.08 || nuP > 0.92;
   }
   const knappar = $$('.rumknapp');
@@ -138,7 +143,7 @@
     const pass = [[7, 11], [11, 15], [15, 19], [19, 22]].findIndex(([a, b]) => h >= a && h < b) + 1;
     ut.textContent = kl(h); skjut.setAttribute('aria-valuetext', `Klockan ${kl(h)}`);
     lage.textContent = `${!helg && h >= 8 && h < 16 ? 'Förvaltaren svarar på 08-465 004 10.' : 'Akut fel? Jouren svarar på 08-465 004 11.'} ${tyst ? 'Det är tyst i huset nu.' : pass ? `Tvättpass ${pass} pågår.` : 'Tvättstugan är stängd.'}`;
-    rita();
+    rita(); kapitel();
   }
   skjut.value = nu.getHours() + Math.floor(nu.getMinutes() / 15) / 4; visaTid(+skjut.value);
   skjut.addEventListener('input', () => visaTid(+skjut.value));

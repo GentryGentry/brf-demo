@@ -20,14 +20,19 @@ def hermite(K,t):
     v=[(2*u**3-3*u*u+1)*a+(u**3-2*u*u+u)*h*c+(-2*u**3+3*u*u)*b+(u**3-u*u)*h*d for a,b,c,d in zip(p,q,m,o)]
     return v[:3],v[3:6],v[6]
 def stall(t,port,isar,kamera,shift=None):
+    import bpy; bpy.context.scene.camera.data.dof.use_dof=False
     isar(mj(.34,.64,t),mj(.52,.72,t)); a,b,c=hermite(PORT if port else LAND,t); kamera(a,b,c)
 
+# Rummen fotas inifrån: (kamera, mål, brännvidd) i rummets egna koordinater
+RUMKAM=dict(tvattstuga=((4.7,1.0,1.4),(1.7,4.8,.95),32),styrelsen=((.45,.5,1.5),(3.1,3.4,.9),29),dokument=((4.3,1.0,1.4),(1.8,4.2,.95),33),felanmalan=((4.6,.9,1.5),(2.3,4.6,1.05),29),
+ ordningsregler=((5.0,1.0,1.4),(2.4,4.5,.8),30),renovering=((.7,.8,1.5),(3.5,4.9,1.05),28),kopare=((4.6,.7,1.45),(2.4,4.9,.95),27),boende=((.7,.7,1.3),(3.3,4.6,.95),30))
 STILL=dict(
  tvattstuga=(0,0,'r'),styrelsen=(0,1,'r'),dokument=(0,2,'r'),felanmalan=(1,0,'r'),ordningsregler=(2,0,'r'),renovering=(3,0,'r'),kopare=(3,1,'r'),boende=(2,1,'r'),
  nyheter=('skymning',(-3.4,-13.5,1.6),(.7,-6,2.3),34),kontakt=('morgon',(-13,-17,3.2),(-4.5,-6,7.2),42),om=('dag',(17,-27,2.2),(1,0,5.8),27))
 def stillbild(n,isar,kamera,tid,RUM):
     d=STILL[n]
     if d[-1]=='r':
-        v,i,_=d; cx=sum(RUM[i])/2; z=.45+3*v+v*.55; s=1 if i%2==0 else -1
-        tid('skymning'); isar(1,1); kamera((cx+.7*s,-7.0,z+1.5),(cx-.15*s,0,z+1.12),24)
-    else: tid(d[0]); isar(0,0); kamera(d[1],d[2],d[3])
+        v,i,_=d; o=Vector((RUM[i][0],-5.45,.45+3.55*v)); p,m,l=RUMKAM[n]
+        tid('skymning'); isar(1,1); kamera(o+Vector(p),o+Vector(m),l)
+        import bpy; c=bpy.context.scene.camera.data; c.dof.use_dof=True; c.dof.focus_distance=(Vector(m)-Vector(p)).length; c.dof.aperture_fstop=1.4; bpy.context.scene.view_settings.exposure-=.25
+    else: import bpy; bpy.context.scene.camera.data.dof.use_dof=False; tid(d[0]); isar(0,0); kamera(d[1],d[2],d[3])

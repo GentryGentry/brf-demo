@@ -7,7 +7,7 @@ Sajten ligger i `public/`, serverlogiken i `functions/` (Cloudflare Pages Functi
 
 - Huset är en egen 3D-modell i Blender, byggd med skript i `verktyg/3d/`: `scen.py` (huset, rummen,
   ljuset), `film.py` (kameraåkningen), `allt.py` (renderar allt, cirka tre timmar på fyra kärnor) och `koda.py`
-  (gör om till webbformat). Inga köpta bilder eller modeller.
+  (gör om till webbformat och packar filmen). `extra.py` och `inne.py` tar några kompletterande rutor. Inga köpta bilder eller modeller.
 - `public/film/` är kameraåkningen bild för bild, `l` för liggande och `p` för stående skärm.
   `public/bilder/` är stillbilderna: huset vid fyra tider på dygnet, det öppnade huset och rummen.
 - `public/film.js` styr startsidan: scrollen spelar filmen, reglaget byter dagsljus och rummen går att öppna.

@@ -1,3 +1,4 @@
+import random
 """Bygger scenen: tegelhus i flerfamiljsformat, inredda rum, gård. Allt i meter."""
 import bpy, bmesh, math, random
 from mathutils import Vector, Matrix
@@ -79,12 +80,12 @@ M = dict(
  tegel=mat('tegel', '6b2f22', .85, build=brick), betong=mat('betong', 'a39d94', .75, build=noise_var(2, .15, .25, 40)), puts=mat('puts', 'd8d2c6', .85, build=noise_var(2, .06, .15, 120)),
  brons=mat('brons', '3a2c20', .38, .85), massing=mat('massing', 'b98a3e', .28, 1), svart=mat('svart', '17181a', .45), stal=mat('stal', 'a9adb0', .3, 1), plat=mat('plat', '26282b', .42, .8, build=noise_var(1.2, .15)),
  glas=mat('glas', 'ffffff', .02, build=glass), gardin=mat('gardin', 'e9e1d2', .9, build=curtain), gardin2=mat('gardin2', '8e9a92', .9, build=curtain),
- vagg=mat('vagg', 'e8e2d6', .9), vagg_gron=mat('vagg_gron', '59685c', .9), vagg_bla=mat('vagg_bla', '3f5263', .9), vagg_ler=mat('vagg_ler', 'b98f74', .9), vagg_rok=mat('vagg_rok', '8b8f8c', .9), vagg_ocker=mat('vagg_ocker', 'b8925a', .9),
+ vagg=mat('vagg', 'e8e2d6', .9), vagg_gron=mat('vagg_gron', '59685c', .9), vagg_bla=mat('vagg_bla', '3f5263', .9), vagg_ler=mat('vagg_ler', 'b98f74', .9), vagg_rok=mat('vagg_rok', '8b8f8c', .9), vagg_ocker=mat('vagg_ocker', 'a8906a', .9),
  ek=mat('ek', 'b58a5c', .42, build=wood(True)), ekm=mat('ekm', 'a87b4c', .45, build=wood()), valnot=mat('valnot', '5b3a26', .4, build=wood()), klinker=mat('klinker', '8f8a82', .35, build=tile(.3, .3, (.12, .12, .11))), kakel=mat('kakel', 'e6e4de', .15, build=tile(.2, .1)),
  vit=mat('vit', 'f0eee9', .35), linne=mat('linne', 'dcd3c3', .95, build=noise_var(5, .08, .3, 250)), ull=mat('ull', '6d6a63', .95, build=noise_var(5, .1, .4, 200)), gron=mat('gron', '3d5445', .92, build=noise_var(5, .1, .4, 200)), rost=mat('rost', '96502f', .92, build=noise_var(5, .1, .4, 200)), bla=mat('bla', '2f4157', .92, build=noise_var(5, .1, .4, 200)), matta=mat('matta', 'b9a98d', 1, build=noise_var(9, .18, .5, 160)),
- kartong=mat('kartong', 'a97e50', .85, build=noise_var(3, .08)), papper=mat('papper', 'f3efe4', .9), sten=mat('sten', '77736c', .7, build=tile(.6, .3, (.05, .05, .045))), asfalt=mat('asfalt', '34353a', .55, build=noise_var(.45, .2, .35, 90, .08)),
+ blad=mat('blad', '2c4a26', .38), kartong=mat('kartong', 'a97e50', .85, build=noise_var(3, .08)), papper=mat('papper', 'f3efe4', .9), sten=mat('sten', '77736c', .7, build=tile(.6, .3, (.05, .05, .045))), asfalt=mat('asfalt', '34353a', .55, build=noise_var(.45, .2, .35, 90, .08)),
  jord=mat('jord', '29301a', 1, build=noise_var(1.5, .3)), gras=mat('gras', '4a6128', .7, build=leaf), lov=mat('lov', '58702f', .5, build=leaf), hack=mat('hack', '33492a', .5, build=leaf), bark=mat('bark', '5a4c40', .95, build=noise_var(4, .3, .8, 30)),
- lampa=mat('lampa', 'fff1d8', .5, emit=(1, .72, .42), es=14), lampa_svag=mat('lampa_svag', 'fff1d8', .5, emit=(1, .7, .4), es=5), skarm=mat('skarm', '20303a', .2, emit=(.35, .55, .75), es=.8),
+ lampa=mat('lampa', 'fff1d8', .5, emit=(1, .82, .6), es=14), lampa_svag=mat('lampa_svag', 'fff1d8', .5, emit=(1, .8, .56), es=4.5), skarm=mat('skarm', '20303a', .2, emit=(.35, .55, .75), es=.8),
 )
 fons = [mat(f'fons{i}', '111111', .3, emit=e, es=s) for i, (e, s) in enumerate([((1, .62, .3), 1.6), ((1, .7, .42), .8), ((.05, .07, .1), .05), ((.05, .07, .1), .05), ((1, .55, .25), 2.2)])]
 
@@ -211,14 +212,14 @@ class Rum(Bygg):
         x0, x1 = RUM[i]; s.w = x1-x0; e0 = tom(f'rum{v}{i}', vaning[v], (x0, -DJ+.05, 0)); super().__init__(f'r{v}{i}', e0)
         s.box(0, s.w, 0, 5.42, -.02, .005, golv); s.box(0, s.w, 5.425, 5.445, 0, H-.34, bak); s.box(0, s.w, 5.405, 5.43, 0, .09, 'vit')
         lx = s.w/2 if lx is None else lx; s.lx = lx
-        INNELJUS.append(ljus('AREA', (lx, 2.6, 2.6), e, size=1.6, parent=e0, col=(1, .74, .47)))
-        INNELJUS.append(ljus('POINT', (lx, 2.4, 1.6), e*.42, size=.35, parent=e0, col=(1, .72, .45)))
+        INNELJUS.append(ljus('AREA', (lx, 2.6, 2.6), e*.55, size=1.1, parent=e0, col=(1, .87, .72)))
+        INNELJUS.append(ljus('POINT', (lx, 2.4, 1.6), e*.3, size=.3, parent=e0, col=(1, .85, .68)))
         if lampa == 'pendel': s.ror((lx, 2.8, 1.95), (lx, 2.8, 2.7), .006, 'svart'); s.cyl(lx, 2.8, 1.72, 1.98, .24, 'massing', .05, 32); s.klot(lx, 2.8, 1.76, .07, 'lampa')
         elif lampa == 'ror': s.box(lx-1.2, lx+1.2, 2.5, 2.6, 2.58, 2.64, 'lampa')
-    def pkt(s, x, y, z, e=14): INNELJUS.append(ljus('POINT', (x, y, z), e, size=.08, parent=s.p, col=(1, .66, .36)))
+    def pkt(s, x, y, z, e=14): INNELJUS.append(ljus('POINT', (x, y, z), e, size=.08, parent=s.p, col=(1, .76, .5)))
     def golvlampa(s, x, y): s.cyl(x, y, 0, .03, .15, 'svart'); s.ror((x, y, 0), (x, y, 1.45), .012, 'svart'); s.cyl(x, y, 1.42, 1.72, .22, 'lampa_svag', .15, 28); s.pkt(x, y-.35, 1.5, 12)
     def soffa(s, x, y, m='gron', w=2.2):
-        s.box(x, x+w, y, y+.9, .14, .42, m, .05); s.box(x, x+w, y+.68, y+.92, .3, .84, m, .07); s.box(x-.02, x+.2, y, y+.9, .14, .62, m, .06); s.box(x+w-.2, x+w+.02, y, y+.9, .14, .62, m, .06)
+        s.box(x, x+w, y, y+.9, .14, .42, m, .05); s.box(x, x+w, y+.68, y+.92, .3, .84, m, .07); s.box(x-.03, x+.2, y-.03, y+.9, .13, .62, m, .06); s.box(x+w-.2, x+w+.03, y-.03, y+.9, .13, .62, m, .06)
         for k in range(2): s.box(x+.22+k*(w-.44)/2, x+.2+(k+1)*(w-.44)/2, y-.02, y+.68, .4, .56, m, .055)
         s.box(x+.3, x+.75, y+.46, y+.62, .54, .94, 'linne', .06, .1); s.box(x+w-.72, x+w-.3, y+.46, y+.62, .54, .92, 'rost', .06, -.1)
         for a in (x+.1, x+w-.1): s.cyl(a, y+.1, 0, .15, .02, 'ekm')
@@ -244,7 +245,21 @@ class Rum(Bygg):
             z = .06+k*(h-.09)/n; s.box(x0, x1, y, y+.3, z, z+.025, m)
             if k < n and fyll: s.bocker(x0+.04, x1-.04, y+.08, z+.026)
     def tavla(s, x, z, w, h, m='rost', y=5.39): s.box(x, x+w, y, y+.03, z, z+h, 'svart'); s.box(x+.02, x+w-.02, y-.004, y, z+.02, z+h-.02, 'papper'); s.box(x+.09, x+w-.09, y-.007, y-.003, z+.09, z+h*.55, m); s.klot(x+w*.62, y-.002, z+h*.68, w*.12, 'massing', 1)
-    def vaxt(s, x, y, h=1.0, kr='betong'): s.cyl(x, y, 0, .32, .14, kr, .19); BUSK.append((s.p, (x, y, .32+h*.45), h*.52))
+    def vaxt(s, x, y, h=1.0, kr='betong'):
+        s.cyl(x, y, 0, .32, .13, kr, .18, 40); s.cyl(x, y, .3, .325, .165, 'jord', seg=32); q = random.Random(int(x*100+y*10)); bm = bmesh.new()
+        for k in range(7):
+            v = k*math.tau/7+q.uniform(-.3, .3); lut = q.uniform(.12, .4); topp = h*q.uniform(.6, 1.05); P0 = Vector((x, y, .32)); ut = Vector((math.cos(v), math.sin(v), 0))
+            pk = [P0+ut*(.05+lut*(t/8)**1.7)+Vector((0, 0, topp*t/8)) for t in range(9)]
+            for c, d in zip(pk, pk[1:]): s.ror(c, d, .007, 'blad', 6)
+            for j in range(3, 9):
+                for sida in ((-1, 1) if j < 8 else (0,)):
+                    L = q.uniform(.17, .27); w = L*.3; va = v+sida*q.uniform(.7, 1.3)+q.uniform(-.2, .2); fram = Vector((math.cos(va), math.sin(va), 0)); tv = Vector((-fram.y, fram.x, 0)); lyft = q.uniform(.35, .9); rad = []
+                    for i in range(7):
+                        t = i/6; br = w*math.sin(math.pi*min(1, t*.93+.05))**.8; m = pk[j]+fram*L*t+Vector((0, 0, L*(lyft*t-1.15*t*t))); rad.append([bm.verts.new(m+tv*br*u+Vector((0, 0, abs(u)*br*.35))) for u in (-1, -.5, 0, .5, 1)])
+                    for A, B in zip(rad, rad[1:]):
+                        for i in range(4): bm.faces.new((A[i], A[i+1], B[i+1], B[i])).smooth = True
+        me = D.meshes.new('vaxt'); bm.to_mesh(me); bm.free(); me.materials.append(M['blad']); o = D.objects.new('vaxt', me); S.collection.objects.link(o); o.parent = s.p
+    def dorr(s, x): s.box(x-.07, x+.92, 5.39, 5.43, 0, 2.12, 'vit', .006); s.box(x, x+.85, 5.37, 5.395, .01, 2.04, 'vit', .006); [s.box(x+.12, x+.73, 5.36, 5.372, z0, z1, 'vit', .01) for z0, z1 in ((.2, .85), (1.05, 1.88))]; s.ror((x+.07, 5.33, 1.0), (x+.2, 5.33, 1.0), .01, 'massing'); s.cyl(0, 0, 0, .05, .022, 'massing', rot=Matrix.Translation((x+.07, 5.35, 1.0)) @ Matrix.Rotation(math.pi/2, 4, 'X'))
     def kok(s, x0, x1, m='gron'):
         n = max(1, round((x1-x0)/.6)); w = (x1-x0)/n
         for k in range(n):
@@ -265,7 +280,7 @@ r = Rum(0, 0, 'klinker', 'kakel', 130, 'ror')
 for k in range(4):
     x = .5+k*.72; r.box(x, x+.62, 4.72, 5.38, .04, .9, 'vit', .015); r.box(x+.02, x+.6, 4.708, 4.722, .76, .88, 'stal'); q = Matrix.Translation((x+.31, 4.71, .42)) @ Matrix.Rotation(math.pi/2, 4, 'X')
     r.cyl(0, 0, 0, .05, .23, 'stal', rot=q, seg=40); r.cyl(0, 0, 0, .06, .18, 'svart', rot=q, seg=40); r.box(x, x+.62, 4.72, 5.38, 1.02, 1.88, 'vit', .015); q2 = Matrix.Translation((x+.31, 4.71, 1.42)) @ Matrix.Rotation(math.pi/2, 4, 'X'); r.cyl(0, 0, 0, .05, .23, 'stal', rot=q2, seg=40); r.cyl(0, 0, 0, .06, .18, 'svart', rot=q2, seg=40)
-r.bord(3.7, 5.2, 4.5, 5.2, .9, 'vit'); [r.box(3.85+k*.45, 4.2+k*.45, 4.65, 5.05, .9, 1.0+.06*k, m, .03) for k, m in enumerate(('linne', 'bla', 'rost'))]; r.box(.6, 2.0, 2.2, 2.7, .3, .55, 'linne', .04); r.bord(.5, 2.1, 2.1, 2.8, .32); r.ror((3.3, 1.4, 1.9), (3.3, 4, 1.9), .012, 'stal'); [r.box(3.28, 3.32, 1.6+k*.5, 1.95+k*.5, 1.2-.1*(k % 2), 1.88, m, .008) for k, m in enumerate(('linne', 'vit', 'gron', 'linne'))]; r.klar()
+r.bord(3.7, 5.2, 4.5, 5.2, .9, 'vit'); [r.box(3.85+k*.45, 4.2+k*.45, 4.65, 5.05, .9, 1.0+.06*k, m, .03) for k, m in enumerate(('linne', 'bla', 'rost'))]; r.box(.6, 2.0, 2.2, 2.7, .3, .55, 'linne', .04); r.bord(.5, 2.1, 2.1, 2.8, .32); r.klar()
 r = Rum(0, 1, 'ek', 'vagg_gron', 120); r.matta(.8, 4.5, .9, 4.1); r.bord(1.2, 4.1, 1.9, 3.1, .74, 'valnot')
 for k in range(4): r.stol(1.6+k*.7, 3.4, 0); r.stol(1.6+k*.7, 1.6, math.pi)
 for k in range(4): r.box(1.5+k*.7, 1.71+k*.7, 2.05+.6*(k % 2), 2.35+.6*(k % 2), .741, .747, 'papper')
@@ -284,18 +299,18 @@ r.klar()
 # 1 trappa
 r = Rum(1, 0, 'ek', 'vagg', 105, lx=2.0); r.kok(.9, 5.1, 'gron'); r.box(.12, .82, 4.72, 5.4, 0, 2.05, 'stal', .01); r.box(.45, .47, 4.68, 4.72, .9, 1.7, 'svart'); r.ror((2.9, 5.2, .9), (2.9, 5.2, 1.2), .014, 'massing'); r.ror((2.9, 5.2, 1.2), (2.9, 4.98, 1.2), .014, 'massing'); r.matta(.8, 3.3, 1.3, 3.9, 'ull'); r.bord(1.1, 2.9, 2.2, 3.1); [r.stol(1.55+k*.9, 3.35, 0) or r.stol(1.55+k*.9, 1.95, math.pi) for k in range(2)]; r.klot(2, 2.65, .79, .1, 'linne', .5); r.box(3.7, 4.15, 3.6, 3.85, .02, .24, 'rost', .02); r.box(3.72, 4.13, 3.7, 3.74, .24, .34, 'svart', .01); r.vaxt(5.0, .9, 1.1); r.klar()
 r = Rum(1, 1, 'ek', 'vagg_bla', 75, None); r.matta(1.0, 4.3, 1.4, 4.3); r.soffa(1.4, 4.2, 'linne', 2.4); r.bord(1.9, 3.3, 2.6, 3.2, .36, 'valnot'); r.golvlampa(4.4, 4.6); r.tavla(1.8, 1.35, .7, .9); r.tavla(2.65, 1.35, .7, .9, 'gron'); r.vaxt(.55, 4.7, 1.5); r.box(3.95, 4.6, 1.6, 2.3, .02, .4, 'rost', .07, .5); r.klar()
-r = Rum(1, 2, 'ek', 'vagg_ler', 75, None); r.sang(1.8, 3.2, 1.6, 'linne', 'rost'); r.matta(1.0, 4.3, 2.0, 4.2, 'linne'); [r.box(a, a+.45, 4.85, 5.3, 0, .48, 'valnot', .01) or r.bordslampa(a+.22, 5.08, .48) for a in (1.15, 3.6)]; r.box(4.4, 5.2, 3.2, 5.3, 0, 2.25, 'vit', .008); r.klar()
+r = Rum(1, 2, 'ek', 'vagg_ler', 75, None); r.sang(1.8, 3.2, 1.6, 'linne', 'rost'); r.matta(1.0, 4.3, 2.0, 4.2, 'linne'); [(r.box(a, a+.45, 4.85, 5.3, 0, .48, 'valnot', .01), r.bordslampa(a+.22, 5.08, .48)) for a in (1.15, 3.6)]; r.box(4.4, 5.2, 3.2, 5.3, 0, 2.25, 'vit', .008); r.klar()
 r = Rum(1, 3, 'ek', 'vagg', 90); r.bord(1.0, 2.7, 4.5, 5.2); r.stol(1.85, 4.3, math.pi); r.box(1.4, 2.2, 5.0, 5.03, .85, 1.3, 'svart', .005); r.box(1.42, 2.18, 4.99, 5.0, .87, 1.28, 'skarm'); r.bordslampa(2.45, 4.95, .74); r.hylla(3.1, 5.2, 5.08, 2.2); r.soffa(3.0, 2.3, 'bla', 1.9); r.matta(1.4, 5, 1.2, 3.6, 'ull'); r.klar()
 # 2 trappor
-r = Rum(2, 0, 'ek', 'vagg_bla', 60, None); r.sang(1.9, 3.2, 1.8, 'linne', 'gron'); r.matta(1, 4.8, 1.9, 4.4); [r.box(a, a+.45, 4.85, 5.3, 0, .48, 'ekm', .01) or r.bordslampa(a+.22, 5.08, .48) for a in (1.25, 3.95)]; r.tavla(2.35, 1.5, .9, .65); r.box(.15, .85, 1.4, 2.1, .02, .4, 'linne', .08, -.4); r.klar()
+r = Rum(2, 0, 'ek', 'vagg_bla', 60, None); r.sang(1.9, 3.2, 1.8, 'linne', 'gron'); r.matta(1, 4.8, 1.9, 4.4); [(r.box(a, a+.45, 4.85, 5.3, 0, .48, 'ekm', .01), r.bordslampa(a+.22, 5.08, .48)) for a in (1.25, 3.95)]; r.tavla(2.35, 1.5, .9, .65); r.box(.15, .85, 1.4, 2.1, .02, .4, 'linne', .08, -.4); r.klar()
 r = Rum(2, 1, 'ek', 'vagg_ocker', 85, None); r.hylla(.3, 2.9, 5.08, 2.4, 6, 'valnot'); r.soffa(3.05, 4.2, 'rost', 1.9); r.golvlampa(2.8, 3.8); r.matta(.8, 4.8, 1.4, 4.0); r.bord(3.3, 4.5, 2.7, 3.3, .36, 'valnot'); r.vaxt(.6, 3.9, 1.2); r.klar()
 r = Rum(2, 2, 'ek', 'vagg', 100); r.box(.7, 2.3, 4.7, 5.3, .55, 1.2, 'svart', .012); r.box(.7, 2.3, 4.4, 4.72, .62, .74, 'svart', .01); r.box(.78, 2.22, 4.42, 4.6, .74, .757, 'vit'); r.box(.75, .82, 4.45, 5.2, 0, .6, 'svart'); r.box(2.18, 2.25, 4.45, 5.2, 0, .6, 'svart'); r.box(1.15, 1.85, 3.75, 4.1, .42, .5, 'rost', .02); [r.cyl(a, 3.92, 0, .43, .018, 'svart') for a in (1.22, 1.78)]; r.soffa(2.9, 4.2, 'gron', 2.1); r.matta(1, 4.9, 1.3, 3.9, 'linne'); r.tavla(1.0, 1.45, 1.0, .7, 'bla'); r.golvlampa(2.6, 4.9); r.klar()
 r = Rum(2, 3, 'ek', 'vagg', 100, lx=2.9); r.kok(.3, 3.9, 'bla'); r.bord(2.0, 3.8, 2.1, 3.0, .74, 'ekm'); [r.stol(2.45+k*.9, 3.25, 0) or r.stol(2.45+k*.9, 1.85, math.pi) for k in range(2)]; r.vaxt(4.9, 4.8, 1.5); r.klar()
 # 3 trappor
-r = Rum(3, 0, 'ek', 'vagg', 150, 'ror'); r.box(2.6, 5.5, 5.405, 5.422, 0, 2.6, 'vagg_gron'); r.box(.8, 5.0, 2.2, 5.3, .006, .012, 'papper')
+r = Rum(3, 0, 'ek', 'vagg', 150, 'ror'); r.box(2.6, 5.5, 5.4, 5.426, .092, 2.64, 'vagg_gron'); r.box(.8, 5.0, 2.2, 5.3, .006, .012, 'papper')
 for y in (3.6, 4.6): r.ror((2.2, y, 0), (2.35, 4.1, 1.75), .022, 'stal'); r.ror((2.75, y, 0), (2.6, 4.1, 1.75), .022, 'stal'); [r.ror((2.22+.02*k, y+(4.1-y)*k/7, k*.25), (2.73-.02*k, y+(4.1-y)*k/7, k*.25), .014, 'stal') for k in range(1, 7)]
 [r.cyl(3.3+k*.35, 3.6+.2*(k % 2), .01, .24, .12, m) for k, m in enumerate(('stal', 'vit', 'stal'))]; r.cyl(3.3, 3.6, .235, .243, .11, 'gron'); r.ror((3.9, 5.1, .1), (3.7, 5.35, 1.7), .012, 'ekm'); r.box(3.55, 3.85, 5.3, 5.38, 1.68, 1.76, 'gron', .02); r.box(.5, 1.6, 4.3, 4.9, 0, .5, 'kartong', .005); r.klar()
-r = Rum(3, 1, 'ek', 'vagg', 130); [r.box(*a, 'kartong', .006, rt) for a, rt in (((.8, 1.5, 4.4, 5.0, 0, .5), .1), ((.85, 1.4, 4.45, 4.95, .5, .9), -.1), ((1.7, 2.3, 4.5, 5.0, 0, .45), 0), ((3.6, 4.3, 4.2, 4.8, 0, .55), .3))]; [r.box(*a, 'papper') for a in ((.8, 1.5, 4.66, 4.74, .5, .503),)]; r.vaxt(2.9, 4.8, 1.4); r.matta(3.2, 3.5, 3.0, 4.4, 'rost'); r.klar()
+r = Rum(3, 1, 'ek', 'vagg', 130); [r.box(*a, 'kartong', .006, rt) for a, rt in (((.8, 1.5, 4.4, 5.0, 0, .5), .1), ((.85, 1.4, 4.45, 4.95, .5, .9), -.1), ((1.7, 2.3, 4.5, 5.0, 0, .45), 0), ((3.6, 4.3, 4.2, 4.8, 0, .55), .3))]; [r.box(*a, 'papper') for a in ((.8, 1.5, 4.66, 4.74, .5, .503),)]; r.vaxt(2.95, 4.75, 1.3); r.dorr(4.15); r.ror((.35, 3.2, .12), (.35, 5.1, .12), .11, 'matta', 24); r.klar()
 r = Rum(3, 2, 'ek', 'vagg_gron', 80, None); r.soffa(1.5, 4.2, 'linne', 2.6); r.matta(.9, 4.6, 1.3, 4.2, 'linne'); r.bord(2.1, 3.5, 2.6, 3.2, .36); r.golvlampa(1.0, 4.7); r.tavla(2.2, 1.35, 1.3, .8, 'rost'); r.vaxt(4.8, 4.7, 1.6); r.klar()
 r = Rum(3, 3, 'ek', 'vagg_ler', 70, None); r.sang(1.8, 3.2, 1.6, 'linne', 'bla'); r.matta(1, 4.5, 2, 4.2); r.box(3.6, 4.05, 4.85, 5.3, 0, .48, 'valnot', .01); r.bordslampa(3.82, 5.08, .48); r.hylla(4.3, 5.3, 5.08); r.klar()
 # Entréhall: anslagstavla och postfack
@@ -390,7 +405,7 @@ def tid(namn):
      morgon=((1.0, .62, .38), (.62, .62, .72), (.2, .34, .62), (1, .75, .6), .9, (9, (1, .74, .5), (1.2, 0, -.8)), .12, .05, .55),
      dag=((.72, .82, .92), (.34, .55, .85), (.12, .27, .62), (1, 1, 1), 1.0, (9, (1, .94, .85), (.85, 0, -.65)), .08, 0, .45),
      skymning=((1.0, .47, .24), (.3, .29, .46), (.05, .1, .26), (.85, .42, .36), .95, (.0, (1, .5, .3), (1.4, 0, 1)), 1, 1.3, .8),
-     natt=((.05, .055, .09), (.018, .026, .055), (.006, .01, .026), (.03, .035, .055), .9, (.05, (.6, .75, 1), (.8, 0, .7)), 1, 1, .45))[namn]
+     natt=((.05, .055, .09), (.018, .026, .055), (.006, .01, .026), (.03, .035, .055), .9, (.05, (.6, .75, 1), (.8, 0, .7)), 1.15, 1.3, 1.15))[namn]
     e = ramp.color_ramp.elements
     while len(e) < 3: e.new(.5)
     for el, p, c in zip(e, (.0, .16, .62), P[:3]): el.position = p; el.color = (*c, 1)
