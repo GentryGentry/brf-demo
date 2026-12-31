@@ -41,4 +41,7 @@ for f in 'lp':
     open(f'{P}/film/{f}-rorelse.bin','wb').write(gzip.compress(b''.join(R),9,mtime=0)); print(f,n,'rutor',sum(map(len,D))//1000,'kB')
 js=os.path.join(P,'film.js')
 if os.path.exists(js):
-    t=open(js).read(); t=re.sub(r'/\*TIDER\*/.*?/\*SLUT\*/',lambda m:'/*TIDER*/'+json.dumps(TIDER,separators=(',',':'))+'/*SLUT*/',t); open(js,'w').write(t)
+    t=open(js).read(); t=re.sub(r'/\*TIDER\*/.*?/\*SLUT\*/',lambda m:'/*TIDER*/'+json.dumps(TIDER,separators=(',',':'))+'/*SLUT*/',t)
+    import hashlib,glob
+    h=hashlib.sha1(b''.join(open(x,'rb').read() for x in sorted(glob.glob(P+'/film/*.bin')))).hexdigest()[:8]
+    t=re.sub(r"/\*VER\*/.*?/\*SLUT\*/",f"/*VER*/'{h}'/*SLUT*/",t); open(js,'w').write(t)
