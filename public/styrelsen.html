@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Styrelsen – Brf Demobacken</title>
 <meta name="description" content="Styrelsen i Brf Demobacken.">
-<meta name="theme-color" content="#0d1015">
+<meta name="theme-color" content="#f1f2f0">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/typsnitt/hedvig-letters-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 </head>
@@ -29,24 +30,21 @@
   </nav>
 </header>
 
-<div class="under">
-  <picture><source srcset="/bilder/rum-styrelsen.avif" type="image/avif"><img src="/bilder/rum-styrelsen.jpg" alt="Föreningslokalen med mötesbord." width="1600" height="900" fetchpriority=high></picture>
-  <div class="ytter">
-    <nav class="smulor" aria-label="Du är här"><a href="/">Hem</a><span aria-hidden="true">/</span><span>Styrelsen</span></nav>
-    <h1>Grannarna som sköter huset</h1>
-    <p class="lede">Styrelsen väljs på årsstämman och arbetar ideellt för föreningen.</p>
-  </div>
+<main id="innehall">
+<div class="ytter sidhuvud">
+  <h1>Grannarna som sköter huset</h1>
+  <p class="lede">Styrelsen väljs på årsstämman och arbetar ideellt för föreningen.</p>
 </div>
-
-<main id="innehall" class="ytter innehall">
-<table class="styrelse"><thead><tr><th scope="col">Namn</th><th scope="col">Uppdrag</th><th scope="col" class="sen">Invald</th></tr></thead><tbody>
+<div class="ytter innehall">
+<div class="namntavla"><table class="styrelse"><thead><tr><th scope="col">Namn</th><th scope="col">Uppdrag</th><th scope="col" class="sen">Invald</th></tr></thead><tbody>
   <tr><th scope="row">Anna Lindqvist</th><td>Ordförande</td><td class="sen">2022</td></tr>
   <tr><th scope="row">Erik Svensson</th><td>Ledamot, kassör</td><td class="sen">2021</td></tr>
   <tr><th scope="row">Johan Berg</th><td>Ledamot, sekreterare</td><td class="sen">2024</td></tr>
   <tr><th scope="row">Maria Holm</th><td>Suppleant</td><td class="sen">2024</td></tr>
   <tr><th scope="row">Petra Nyström</th><td>Suppleant</td><td class="sen">2025</td></tr>
-</tbody></table>
-<p style="margin-top:32px;font-size:1.25rem">Skriv till oss på <a href="mailto:styrelsen@brfdemobacken.example">styrelsen@brfdemobacken.example</a> eller via <a href="/kontakt">kontaktformuläret</a>.</p>
+</tbody></table></div>
+<p class="efter">Skriv till oss på <a href="mailto:styrelsen@brfdemobacken.example">styrelsen@brfdemobacken.example</a> eller via <a href="/kontakt">kontaktformuläret</a>.</p>
+</div>
 </main>
 
 <footer>

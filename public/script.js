@@ -17,8 +17,8 @@ if (toggle) {
     if (e.key === 'Escape' && document.body.classList.contains('menu-open')) { setMenu(false); toggle.focus(); }
   });
 }
-// Menyn får mörk botten när man har passerat bilden högst upp
-const topp = $('.topp'), forst = $('.film, .under');
+// Startsidan: menyn ligger över filmen och får ljus botten när filmen är slut
+const topp = $('.topp'), forst = $('.film');
 if (topp && forst) {
   const satt = () => topp.classList.toggle('fast', forst.getBoundingClientRect().bottom < topp.offsetHeight + 60);
   addEventListener('scroll', satt, { passive: true }); addEventListener('resize', satt, { passive: true }); satt();

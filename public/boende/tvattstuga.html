@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tvättstuga – Brf Demobacken</title>
 <meta name="description" content="Boka tvättstugan i Brf Demobacken och se passtiderna.">
-<meta name="theme-color" content="#0d1015">
+<meta name="theme-color" content="#f1f2f0">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/typsnitt/hedvig-letters-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 </head>
@@ -29,16 +30,13 @@
   </nav>
 </header>
 
-<div class="under">
-  <picture><source srcset="/bilder/rum-tvattstuga.avif" type="image/avif"><img src="/bilder/rum-tvattstuga.jpg" alt="Tvättstugan med tre maskiner." width="1600" height="900" fetchpriority=high></picture>
-  <div class="ytter">
-    <nav class="smulor" aria-label="Du är här"><a href="/">Hem</a><span aria-hidden="true">/</span><a href="/boende">För boende</a><span aria-hidden="true">/</span><span>Tvättstuga</span></nav>
-    <h1>Boka tvättstugan</h1>
-    <p class="lede">Välj ett ledigt pass. Avboka senast två timmar före så att en granne kan ta tiden.</p>
-  </div>
+<main id="innehall">
+<div class="ytter sidhuvud">
+  <nav class="smulor" aria-label="Du är här"><a href="/boende">För boende</a><span aria-hidden="true">/</span><span>Tvättstuga</span></nav>
+  <h1>Boka tvättstugan</h1>
+  <p class="lede">Välj ett ledigt pass. Avboka senast två timmar före så att en granne kan ta tiden.</p>
 </div>
-
-<main id="innehall" class="ytter innehall">
+<div class="ytter innehall">
 <section class="bokning">
   <h2>Lediga tider den här veckan</h2>
   <p>I demon kan du prova att boka. Upptagna tider är påhittade.</p>
@@ -48,6 +46,7 @@
 </section>
 <div class="regler">
   <div><h2>Boka på plats</h2><div class="svar"><p>Du kan också boka via Mitt Exempel eller på tavlan i tvättstugan.</p></div></div>
+</div>
 </div>
 </main>
 

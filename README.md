@@ -9,7 +9,8 @@ Sajten ligger i `public/`, serverlogiken i `functions/` (Cloudflare Pages Functi
   ljuset), `film.py` (kameraåkningen), `allt.py` (renderar allt, cirka tre timmar på fyra kärnor) och `koda.py`
   (gör om till webbformat och packar filmen). `extra.py` och `inne.py` tar några kompletterande rutor. Inga köpta bilder eller modeller.
 - `public/film/` är kameraåkningen bild för bild, `l` för liggande och `p` för stående skärm.
-  `public/bilder/` är stillbilderna: huset vid fyra tider på dygnet, det öppnade huset och rummen.
+  `public/bilder/` är husets fyra tider på dygnet och det öppnade huset. 3D används bara i skrollfilmen.
+  De äldre rumsbilderna ligger kvar i `verktyg/3d/rumsbilder/` men visas inte på sajten.
 - `public/film.js` styr startsidan: scrollen spelar filmen, reglaget byter dagsljus och rummen går att öppna.
   Rummens klickytor ligger i `PLATS` och kommer från `punkter.json` som `allt.py` skriver.
 - Filmen är packad i fyra filer per format, tätast där bilden rör sig fort (`tidlista.py`, `tatt.py`). `*-rorelse.bin`

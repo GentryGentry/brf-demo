@@ -13,8 +13,9 @@ export function renderPage({ title, description = '', crumb, h1, lede, body, noi
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)} – Brf Demobacken</title>
 <meta name="description" content="${esc(description)}">
-<meta name="theme-color" content="#0d1015">
+<meta name="theme-color" content="#f1f2f0">
 ${noindex ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/typsnitt/hedvig-letters-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 </head>
@@ -37,17 +38,15 @@ ${noindex ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<link rel=
   </nav>
 </header>
 
-<div class="under">
-  <picture><source srcset="/bilder/rum-dokument.avif" type="image/avif"><img src="/bilder/rum-dokument.jpg" alt="Föreningens arkiv med pärmar i hyllor." width="1600" height="900" fetchpriority=high></picture>
-  <div class="ytter">
-    <nav class="smulor" aria-label="Du är här">${crumb}</nav>
-    <h1>${h1}</h1>
-    <p class="lede">${lede}</p>
-  </div>
+<main id="innehall">
+<div class="ytter sidhuvud">
+  <nav class="smulor" aria-label="Du är här">${crumb}</nav>
+  <h1>${h1}</h1>
+  <p class="lede">${lede}</p>
 </div>
-
-<main id="innehall" class="ytter innehall">
+<div class="ytter innehall">
 ${body}
+</div>
 </main>
 
 <footer>

@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>För boende – Brf Demobacken</title>
 <meta name="description" content="Felanmälan, tvättstuga, regler och dokument för dig som bor i Brf Demobacken.">
-<meta name="theme-color" content="#0d1015">
+<meta name="theme-color" content="#f1f2f0">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/typsnitt/hedvig-letters-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 </head>
@@ -29,16 +30,12 @@
   </nav>
 </header>
 
-<div class="under">
-  <picture><source srcset="/bilder/rum-boende.avif" type="image/avif"><img src="/bilder/rum-boende.jpg" alt="Ett vardagsrum med soffa, lampor och kvällsljus." width="1600" height="900" fetchpriority=high></picture>
-  <div class="ytter">
-    <nav class="smulor" aria-label="Du är här"><a href="/">Hem</a><span aria-hidden="true">/</span><span>För boende</span></nav>
-    <h1>Allt du behöver när du bor här</h1>
-    <p class="lede">Fel, tvättider, regler och dokument. Välj det du vill göra.</p>
-  </div>
+<main id="innehall">
+<div class="ytter sidhuvud">
+  <h1>För dig som bor här</h1>
+  <p class="lede">Fel, tvättider, regler och dokument. Välj det du vill göra.</p>
 </div>
-
-<main id="innehall" class="ytter innehall">
+<div class="ytter innehall">
 <ul class="lista">
       <li><a href="/boende/felanmalan"><strong>Felanmälan</strong><span>Något är trasigt i lägenheten eller huset</span></a></li>
       <li><a href="/boende/tvattstuga"><strong>Tvättstuga</strong><span>Se lediga pass och boka</span></a></li>
@@ -46,6 +43,7 @@
       <li><a href="/boende/renovering"><strong>Renovering</strong><span>Vad du får göra själv och vad som kräver ansökan</span></a></li>
       <li><a href="/boende/dokument/"><strong>Dokument</strong><span>Protokoll och årsredovisning, endast för medlemmar</span></a></li>
     </ul>
+</div>
 </main>
 
 <footer>

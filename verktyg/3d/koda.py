@@ -13,7 +13,7 @@ for f in sorted(os.listdir(U)):
     if e!='.png': continue
     a=f'{U}/{f}'
     if n[0]+n[1:2] in ('l_','p_') or n[1:4].isdigit(): continue
-    if n.startswith('still-'): bild(a,f'{P}/bilder/rum-{n[6:]}')
+    if n.startswith('still-'): pass # rumsbilderna används inte på sajten, se rumsbilder/
     else: bild(a,f'{P}/bilder/{n}',jpg=n.startswith('tid-skymning'))
 # Filmen: rutorna i tidlista.py packas i fyra filer per format, de 16 första och var tolfte bild först, sedan tätare.
 # Varje ruta: nummer (uint16), längd (uint32), AVIF-data. Rörelsen mellan rutorna sparas i <format>-rorelse.bin.

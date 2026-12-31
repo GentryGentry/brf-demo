@@ -21,7 +21,7 @@ function loginPage({ next, error, status = 200 }) {
     <label for="password">Föreningens lösenord</label>
     <input id="password" name="password" type="password" autocomplete="current-password" maxlength="256" required>
   </div>
-  <button class="btn mork" type="submit">Logga in</button>
+  <button class="btn" type="submit">Logga in</button>
 </form>`;
   return new Response(renderPage({
     title: 'Logga in',

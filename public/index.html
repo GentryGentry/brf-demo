@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Brf Demobacken – 48 lägenheter på Demovägen 12</title>
 <meta name="description" content="Bostadsrättsföreningen Demobacken på Demovägen 12. Felanmälan, tvättstuga, nyheter och information till köpare.">
-<meta name="theme-color" content="#0d1015">
+<meta name="theme-color" content="#1a100e">
 <link rel="preload" as="image" type="image/avif" href="/bilder/tid-skymning-l.avif" media="(min-aspect-ratio: 9/10)">
 <link rel="preload" as="image" type="image/avif" href="/bilder/tid-skymning-p.avif" media="(max-aspect-ratio: 9/10)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/typsnitt/hedvig-letters-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 </head>
@@ -49,7 +50,7 @@
       <h1>Brf Demobacken</h1>
       <p>48 lägenheter i ett tegelhus på Demovägen&nbsp;12. Scrolla så öppnar sig huset.</p>
       <div class="fotrad">
-        <div class="val"><a class="btn" href="/boende/felanmalan">Anmäl ett fel</a><a class="btn tyst" href="/boende/tvattstuga">Boka tvättstugan</a></div>
+        <div class="val"><a class="btn ljus" href="/boende/felanmalan">Anmäl ett fel</a><a class="lank" href="/boende/tvattstuga">Boka tvättstugan</a></div>
         <div class="tid">
           <label for="tid"><span>Dra för att ändra tiden</span> <output id="tid-visa" for="tid"></output></label>
           <input type="range" id="tid" min="0" max="23.75" step="0.25" value="18">
@@ -58,7 +59,7 @@
       </div>
     </div>
 
-    <div class="kap kap2"><h2>Fasaden är renoverad. Stammarna är bytta. Avgiften är densamma.</h2></div>
+    <div class="kap kap2"><h2>Fasaden är renoverad och stammarna är bytta, utan att avgiften har höjts.</h2></div>
 
     <div class="kap kap3">
       <a class="rumknapp" data-rum="renovering" href="/boende/renovering"><span>Renovering</span></a>
@@ -75,47 +76,46 @@
     <div class="kap kap4"><h2>Här bor familjer, par och pensionärer sida vid sida.</h2></div>
     <a class="forbi" href="#vagar" hidden>Hoppa förbi filmen</a>
 
-    <div class="narbild" hidden>
-      <img alt="">
+    <div class="panel" role="dialog" aria-modal="true">
       <div class="kort" data-kort="renovering" hidden>
         <h2 tabindex="-1">Renovering</h2>
         <p>Måla och tapetsera kan du göra direkt. Ska du röra väggar, våtrum eller ledningar behöver du ett godkännande först.</p>
-        <div class="val"><a class="btn" href="/boende/renovering">Se vad som gäller</a><button class="btn tyst" type="button" data-stang>Tillbaka till huset</button></div>
+        <div class="val"><a class="btn" href="/boende/renovering">Se vad som gäller</a><button class="lank" type="button" data-stang>Tillbaka till huset</button></div>
       </div>
       <div class="kort" data-kort="kopare" hidden>
         <h2 tabindex="-1">Köpare &amp; mäklare</h2>
         <p>Avgiften är i genomsnitt 4&nbsp;200 kr i månaden. Här finns det du behöver inför ett köp.</p>
-        <div class="val"><a class="btn" href="/kopare">Läs mer om att köpa</a><button class="btn tyst" type="button" data-stang>Tillbaka till huset</button></div>
+        <div class="val"><a class="btn" href="/kopare">Läs mer om att köpa</a><button class="lank" type="button" data-stang>Tillbaka till huset</button></div>
       </div>
       <div class="kort" data-kort="ordningsregler" hidden>
         <h2 tabindex="-1">Ordningsregler</h2>
         <p>Tyst i huset 22–07 på vardagar och 23–09 på helger. Borra gärna vardagar 08–18.</p>
-        <div class="val"><a class="btn" href="/boende/ordningsregler">Läs alla regler</a><button class="btn tyst" type="button" data-stang>Tillbaka till huset</button></div>
+        <div class="val"><a class="btn" href="/boende/ordningsregler">Läs alla regler</a><button class="lank" type="button" data-stang>Tillbaka till huset</button></div>
       </div>
       <div class="kort" data-kort="boende" hidden>
         <h2 tabindex="-1">För boende</h2>
         <p>Fel, tvättider, regler och dokument. Allt du behöver när du bor i huset finns samlat på ett ställe.</p>
-        <div class="val"><a class="btn" href="/boende">Till sidan för boende</a><button class="btn tyst" type="button" data-stang>Tillbaka till huset</button></div>
+        <div class="val"><a class="btn" href="/boende">Till sidan för boende</a><button class="lank" type="button" data-stang>Tillbaka till huset</button></div>
       </div>
       <div class="kort" data-kort="felanmalan" hidden>
         <h2 tabindex="-1">Felanmälan</h2>
         <p>Ring förvaltaren vardagar 08–16. Akuta fel går till jouren dygnet runt.</p><p class="stort">08-465 004 10<br>Jour: 08-465 004 11</p>
-        <div class="val"><a class="btn" href="/boende/felanmalan">Till felanmälan</a><button class="btn tyst" type="button" data-stang>Tillbaka till huset</button></div>
+        <div class="val"><a class="btn" href="/boende/felanmalan">Till felanmälan</a><button class="lank" type="button" data-stang>Tillbaka till huset</button></div>
       </div>
       <div class="kort" data-kort="tvattstuga" hidden>
         <h2 tabindex="-1">Tvättstuga</h2>
         <p>Fyra pass om dagen, mellan 07 och 22. Avboka senast två timmar före.</p>
-        <div class="val"><a class="btn" href="/boende/tvattstuga">Boka en tid</a><button class="btn tyst" type="button" data-stang>Tillbaka till huset</button></div>
+        <div class="val"><a class="btn" href="/boende/tvattstuga">Boka en tid</a><button class="lank" type="button" data-stang>Tillbaka till huset</button></div>
       </div>
       <div class="kort" data-kort="styrelsen" hidden>
         <h2 tabindex="-1">Styrelsen</h2>
         <p>Fem grannar som arbetar ideellt för huset. Anna Lindqvist är ordförande.</p>
-        <div class="val"><a class="btn" href="/styrelsen">Möt styrelsen</a><button class="btn tyst" type="button" data-stang>Tillbaka till huset</button></div>
+        <div class="val"><a class="btn" href="/styrelsen">Möt styrelsen</a><button class="lank" type="button" data-stang>Tillbaka till huset</button></div>
       </div>
       <div class="kort" data-kort="dokument" hidden>
         <h2 tabindex="-1">Dokument</h2>
         <p>Protokoll och årsredovisning ligger bakom lås. Medlemmar loggar in med föreningens lösenord.</p>
-        <div class="val"><a class="btn" href="/boende/dokument/">Till dokumenten</a><button class="btn tyst" type="button" data-stang>Tillbaka till huset</button></div>
+        <div class="val"><a class="btn" href="/boende/dokument/">Till dokumenten</a><button class="lank" type="button" data-stang>Tillbaka till huset</button></div>
       </div>
     </div>
   </div>
@@ -137,20 +137,18 @@
 <section class="nytt">
   <div class="ytter">
     <div class="rad"><h2>Senaste nytt</h2><a href="/nyheter">Alla nyheter</a></div>
-    <article class="forst">
-      <picture><source srcset="/bilder/rum-nyheter.avif" type="image/avif"><img src="/bilder/rum-nyheter.jpg" alt="" width="1600" height="900" loading=lazy></picture>
-      <div><time datetime="2026-12-14">14 december 2026</time><h3><a href="/nyheter#jul">Så når du oss under jul och nyår</a></h3><p>Förvaltaren har stängt på röda dagar och öppnar igen den 7 januari. Jouren svarar dygnet runt om något akut händer i huset.</p></div>
-    </article>
+    <article class="forst"><time datetime="2026-12-14">14 december 2026</time><h3><a href="/nyheter#jul">Så når du oss under jul och nyår</a></h3><p>Förvaltaren har stängt på röda dagar och öppnar igen den 7 januari. Jouren svarar dygnet runt om något akut händer i huset.</p>    </article>
     <div class="mer"><article><time datetime="2026-12-02">2 december 2026</time><h3><a href="/nyheter#stamspolning">Stamspolning av avlopp v. 3–4</a></h3><p>Alla avlopp i huset spolas under två veckor i januari. Mer information om tider och tillträde till lägenheten kommer i brevlådan.</p></article><article><time datetime="2026-11-18">18 november 2026</time><h3><a href="/nyheter#ljus">Var rädd om huset när du tänder ljus</a></h3><p>Lämna aldrig levande ljus utan uppsikt och testa din brandvarnare. Säg till förvaltaren om den behöver bytas.</p></article></div>
   </div>
 </section>
 
 <section class="kopa">
-  <picture><source srcset="/bilder/rum-kopare.avif" type="image/avif"><img src="/bilder/rum-kopare.jpg" alt="" width="1600" height="900" loading=lazy></picture>
   <div class="ytter">
-    <h2>Funderar du på att flytta in?</h2>
-    <p>Föreningen är äkta, med stabil ekonomi och låg belåning. Avgiften är i genomsnitt 4&nbsp;200 kronor i månaden.</p>
-    <a class="btn" href="/kopare">För köpare och mäklare</a>
+    <h2>Köpa lägenhet i huset</h2>
+    <div>
+      <p>Föreningen är äkta, med stabil ekonomi och låg belåning. Avgiften är i genomsnitt 4&nbsp;200 kronor i månaden.</p>
+      <a class="btn ljus" href="/kopare">För köpare och mäklare</a>
+    </div>
   </div>
 </section>
 </main>

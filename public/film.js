@@ -274,37 +274,31 @@
   skjut.addEventListener('focus', () => ['morgon', 'dag', 'skymning', 'natt'].forEach((n) => laddaStilla('tid-' + n)), { once: true });
 
   // ---- Gå in i ett rum ----
-  const nar = $('.narbild'), bild = $('img', nar), kort = $$('.kort', nar); let fran = null;
-  function vaxla(ruta, in_) {
-    if (lugn) return Promise.resolve();
-    const r = ruta.getBoundingClientRect(), s = scen.getBoundingClientRect();
-    const liten = `inset(${r.top - s.top}px ${s.right - r.right}px ${s.bottom - r.bottom}px ${r.left - s.left}px round 2px)`, stor = 'inset(0px 0px 0px 0px round 0px)';
-    const sk = Math.max(0.3, r.width / s.width), dx = r.left + r.width / 2 - (s.left + s.width / 2), dy = r.top + r.height / 2 - (s.top + s.height / 2);
-    const o = { duration: in_ ? 850 : 480, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'both' };
-    const a = [{ clipPath: liten }, { clipPath: stor }], b = [{ transform: `translate(${dx}px,${dy}px) scale(${sk})` }, { transform: 'none' }];
-    if (!in_) { a.reverse(); b.reverse(); }
-    bild.animate(b, o); return nar.animate(a, o).finished;
+  // Kameran åker närmare i filmbilden och en textpanel kommer in bredvid. Inga egna bilder för rummen.
+  const panel = $('.panel'), kort = $$('.kort', panel); let fran = null;
+  const andra = (v) => $$('.kap, .topp, .forbi').forEach((e) => { e.inert = v; });
+  function in_(k) {
+    fran = k; const r = k.getBoundingClientRect(), s = scen.getBoundingClientRect(), smal = panel.offsetWidth > W * 0.9;
+    const fw = smal ? W : W - panel.offsetWidth, fh = smal ? H - panel.offsetHeight : H; // ytan som panelen lämnar fri
+    const sk = Math.min(2.2, Math.max(1.15, Math.min(fw / r.width, fh / r.height) * 0.86));
+    const flytt = (mitt, fri, hel) => Math.min(0, Math.max(fri - hel * sk, fri / 2 - mitt * sk));
+    duk.style.transform = `translate(${flytt(r.left - s.left + r.width / 2, fw, W)}px, ${flytt(r.top - s.top + r.height / 2, fh, H)}px) scale(${sk})`;
+    kort.forEach((c) => { c.hidden = c.dataset.kort !== k.dataset.rum; });
+    const h = $('.kort:not([hidden]) h2', panel); panel.setAttribute('aria-label', h.textContent);
+    scen.classList.add('vald'); document.documentElement.style.overflow = 'hidden'; andra(true);
+    h.focus({ preventScroll: true });
   }
-  async function in_(k) {
-    fran = k; const id = k.dataset.rum;
-    bild.src = `/bilder/rum-${id}.avif`;
-    await bild.decode().catch(() => { bild.src = `/bilder/rum-${id}.jpg`; });
-    kort.forEach((c) => { c.hidden = c.dataset.kort !== id; });
-    nar.hidden = false; document.documentElement.style.overflow = 'hidden';
-    $$('.kap, .topp, .forbi').forEach((e) => { e.inert = true; });
-    vaxla(k, true); $('.kort:not([hidden]) h2', nar).focus({ preventScroll: true });
-  }
-  async function ut_() {
+  function ut_() {
     if (!fran) return; const k = fran; fran = null;
-    kort.forEach((c) => { c.hidden = true; });
-    await vaxla(k, false); nar.hidden = true; nar.getAnimations().forEach((a) => a.cancel()); bild.getAnimations().forEach((a) => a.cancel());
-    document.documentElement.style.overflow = ''; $$('.kap, .topp, .forbi').forEach((e) => { e.inert = false; }); k.focus({ preventScroll: true });
+    duk.style.transform = ''; scen.classList.remove('vald'); document.documentElement.style.overflow = ''; andra(false);
+    k.focus({ preventScroll: true });
   }
   knappar.forEach((k) => {
     k.addEventListener('click', (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); in_(k); });
-    k.addEventListener('pointerenter', () => { new Image().src = `/bilder/rum-${k.dataset.rum}.avif`; }, { once: true });
   });
+  duk.addEventListener('click', ut_);
   $$('[data-stang]').forEach((b) => b.addEventListener('click', ut_));
   addEventListener('keydown', (e) => { if (e.key === 'Escape') ut_(); });
   addEventListener('pageshow', (e) => { if (e.persisted && fran) ut_(); });
+  let bredd = innerWidth; addEventListener('resize', () => { if (innerWidth !== bredd) { bredd = innerWidth; ut_(); } }, { passive: true });
 })();

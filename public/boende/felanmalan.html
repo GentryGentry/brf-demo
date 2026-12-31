@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Felanmälan – Brf Demobacken</title>
 <meta name="description" content="Anmäl fel i Brf Demobacken. Telefonnummer till förvaltare och jour.">
-<meta name="theme-color" content="#0d1015">
+<meta name="theme-color" content="#f1f2f0">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/typsnitt/hedvig-letters-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 </head>
@@ -29,22 +30,20 @@
   </nav>
 </header>
 
-<div class="under">
-  <picture><source srcset="/bilder/rum-felanmalan.avif" type="image/avif"><img src="/bilder/rum-felanmalan.jpg" alt="Ett kök i kvällsljus." width="1600" height="900" fetchpriority=high></picture>
-  <div class="ytter">
-    <nav class="smulor" aria-label="Du är här"><a href="/">Hem</a><span aria-hidden="true">/</span><a href="/boende">För boende</a><span aria-hidden="true">/</span><span>Felanmälan</span></nav>
-    <h1>Är något trasigt?</h1>
-    <p class="lede">Ring oss. Ha adress, lägenhetsnummer och en kort beskrivning till hands.</p>
-  </div>
+<main id="innehall">
+<div class="ytter sidhuvud">
+  <nav class="smulor" aria-label="Du är här"><a href="/boende">För boende</a><span aria-hidden="true">/</span><span>Felanmälan</span></nav>
+  <h1>Är något trasigt?</h1>
+  <p class="lede">Ring oss. Ha adress, lägenhetsnummer och en kort beskrivning till hands.</p>
 </div>
-
-<main id="innehall" class="ytter innehall">
+<div class="ytter innehall">
 <div class="nummer">
   <div data-nr="kontor"><h2>Förvaltaren</h2><a href="tel:+46846500410">08-465 004 10</a><p>Vardagar 08–16. Du kan också mejla <a href="mailto:felanmalan@exempel.example" style="font:inherit;letter-spacing:0;text-decoration:underline">felanmalan@exempel.example</a>.</p><p class="lage"></p></div>
   <div data-nr="jour"><h2>Jouren</h2><a href="tel:+46846500411">08-465 004 11</a><p>Dygnet runt för akuta fel, till exempel vattenläcka eller strömavbrott.</p><p class="lage"></p></div>
 </div>
 <div class="regler">
   <div><h2>Gäller det din egen lägenhet?</h2><div class="svar"><p>Som bostadsrättshavare ansvarar du för inre underhåll. Är du osäker, fråga förvaltaren innan du åtgärdar något.</p></div></div>
+</div>
 </div>
 </main>
 

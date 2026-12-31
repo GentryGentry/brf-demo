@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kontakt – Brf Demobacken</title>
 <meta name="description" content="Kontakta styrelsen i Brf Demobacken.">
-<meta name="theme-color" content="#0d1015">
+<meta name="theme-color" content="#f1f2f0">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/typsnitt/hedvig-letters-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/typsnitt/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 </head>
@@ -29,30 +30,27 @@
   </nav>
 </header>
 
-<div class="under">
-  <picture><source srcset="/bilder/rum-kontakt.avif" type="image/avif"><img src="/bilder/rum-kontakt.jpg" alt="Entrén på Demovägen 12." width="1600" height="900" fetchpriority=high></picture>
-  <div class="ytter">
-    <nav class="smulor" aria-label="Du är här"><a href="/">Hem</a><span aria-hidden="true">/</span><span>Kontakt</span></nav>
-    <h1>Hör av dig</h1>
-    <p class="lede">Skriv till styrelsen så får du svar inom tre arbetsdagar. Är något trasigt? <a href="/boende/felanmalan">Gör en felanmälan</a>.</p>
-  </div>
+<main id="innehall">
+<div class="ytter sidhuvud">
+  <h1>Skriv till styrelsen</h1>
+  <p class="lede">Du får svar inom tre arbetsdagar. Är något trasigt? <a href="/boende/felanmalan">Gör en felanmälan</a>.</p>
 </div>
-
-<main id="innehall" class="ytter innehall">
+<div class="ytter innehall">
 <div class="tvaa">
+  <form class="formular" id="contactForm" novalidate>
+    <div class="form-row"><div class="field"><label for="f-name">Namn</label><input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name"><div class="err" id="e-name"></div></div><div class="field"><label for="f-email">E-post</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><div class="err" id="e-email"></div></div></div>
+    <div class="field"><label for="f-subject">Vad gäller det?</label><input id="f-subject" name="subject" type="text" required aria-describedby="e-subject"><div class="err" id="e-subject"></div></div>
+    <div class="field"><label for="f-message">Meddelande</label><textarea id="f-message" name="message" rows="5" required aria-describedby="e-message"></textarea><div class="err" id="e-message"></div></div>
+    <button type="submit" class="btn">Skicka meddelandet</button>
+    <p class="form-success" id="formSuccess" role="status" hidden>Formuläret är rätt ifyllt. Det här är en demo, så inget skickades. På er egen webbplats hamnar meddelandet i styrelsens inkorg.</p>
+  </form>
   <dl class="fakta">
     <div><dt>Adress</dt><dd>Demovägen 12<br>123 45 Demostad</dd></div>
     <div><dt>Postlåda</dt><dd>I porten, till vänster</dd></div>
     <div><dt>E-post</dt><dd><a href="mailto:styrelsen@brfdemobacken.example">styrelsen@<wbr>brfdemobacken.example</a></dd></div>
     <div><dt>Akuta fel, dygnet runt</dt><dd><a href="tel:+46846500411">08-465 004 11</a></dd></div>
   </dl>
-  <form class="formular" id="contactForm" novalidate>
-    <div class="form-row"><div class="field"><label for="f-name">Namn</label><input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name"><div class="err" id="e-name"></div></div><div class="field"><label for="f-email">E-post</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><div class="err" id="e-email"></div></div></div>
-    <div class="field"><label for="f-subject">Vad gäller det?</label><input id="f-subject" name="subject" type="text" required aria-describedby="e-subject"><div class="err" id="e-subject"></div></div>
-    <div class="field"><label for="f-message">Meddelande</label><textarea id="f-message" name="message" rows="5" required aria-describedby="e-message"></textarea><div class="err" id="e-message"></div></div>
-    <button type="submit" class="btn mork">Skicka meddelandet</button>
-    <p class="form-success" id="formSuccess" role="status" hidden>Formuläret är rätt ifyllt. Det här är en demo, så inget skickades. På er egen webbplats hamnar meddelandet i styrelsens inkorg.</p>
-  </form>
+</div>
 </div>
 </main>
 
