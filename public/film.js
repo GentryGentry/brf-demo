@@ -93,8 +93,8 @@
     return o;
   })();
   const laggStilla = (o, alfa) => o.ok && lagg(o.namn, o.bmp, o.img.naturalWidth, o.img.naturalHeight, alfa);
-  let tradar = null, tur = 0;
-  function framme(min, i, b) { if (min !== omgang) return b?.close(); if (b) { klara.set(i, b); begar(); } else klara.delete(i); }
+  let tradar = null, tur = 0, saknas = false, nuI = 0; // saknas: rätt ruta var inte framme senast
+  function framme(min, i, b) { if (min !== omgang) return b?.close(); if (b) { klara.set(i, b); if (saknas) begar(); } else klara.delete(i); }
   function packaUpp(i) {
     if (i < 0 || i >= set.n || klara.has(i) || !blobbar[i]) return;
     if (!tradar) {
@@ -127,9 +127,9 @@
             const v = new DataView(buf.buffer, o), i = v.getUint16(0, true), n = v.getUint32(2, true);
             if (buf.length - o - 6 < n) { behov = n + 6; break; }
             blobbar[i] = new Blob([buf.subarray(o + 6, o + 6 + n)], { type: 'image/avif' }); o += 6 + n;
-            if (i % GLES === 0) packaUpp(i);
+            if (i % GLES === 0 || Math.abs(i - nuI) < 8) packaUpp(i);
           }
-          bitar = [buf.slice(o)]; har = bitar[0].length; begar();
+          bitar = [buf.slice(o)]; har = bitar[0].length; if (saknas) begar();
         }
       } catch { /* saknas en fil visas närmaste ruta i stället */ }
     }
@@ -144,6 +144,7 @@
     } catch { /* utan rörelse visas närmaste ruta */ }
   }
   function stada(i) {
+    nuI = i;
     for (let k = 0; k <= 10; k++) { packaUpp(i + k * riktning); if (k < 5) packaUpp(i - k * riktning); }
     if (klara.size > 36) for (const [k, b] of klara) if (b && k % GLES && Math.abs(k - i) > 14) { b.close(); klara.delete(k); }
   }
@@ -157,7 +158,8 @@
     while (b - a > 1) { const m = (a + b) >> 1; if (T[m] <= nuT) a = m; else b = m; }
     const t = klam((nuT - T[a]) / (T[b] - T[a])); stada(t < 0.5 ? a : b);
     const A = klara.get(a), B = klara.get(b);
-    if (A && B && floden && gl) {
+    saknas = !(A && B && floden);
+    if (!saknas && gl) {
       const steg = 4 + FB * FH * 2, sk = new DataView(floden).getFloat32(a * steg, true);
       lagg(a, A, set.w, set.h, 1, { nB: b, B, i: a, f: new Uint8Array(floden, a * steg + 4, FB * FH * 2), sk, t });
       const n = b + riktning; if (gl && klara.get(n) && !texturer.has(n)) textur(n, klara.get(n)); // nästa ruta i förväg
